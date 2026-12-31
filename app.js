@@ -1,7 +1,7 @@
 'use strict';
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 const page = document.body.dataset.page;
 
 const SUPABASE_URL = 'https://jfeuqafkplaupfblvybn.supabase.co';
@@ -13,11 +13,11 @@ const nav = `
     <a class="brand" href="index.html">NUSA <b>PROXY</b></a>
     <button class="menu" id="menuBtn" type="button">☰</button>
     <nav class="links" id="navLinks">
-      <a href="index.html" data-nav="home">Beranda</a>
-      <a href="services.html" data-nav="services">Layanan</a>
-      <a href="checkout.html" data-nav="checkout">Pembayaran</a>
-      <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
-      <a href="help.html" data-nav="help">Bantuan & Profil</a>
+      <a href="index.html">Beranda</a>
+      <a href="services.html">Layanan</a>
+      <a href="checkout.html">Pembayaran</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="help.html">Bantuan & Profil</a>
     </nav>
   </div>
 </header>`;
@@ -27,36 +27,20 @@ const footer = `
   <div class="wrap">
     <b>NUSA PROXY</b> · All Protocols, One Service
     <br>
-    <span>Website terhubung ke Supabase. Layanan proxy dan pembayaran nyata masih dalam tahap pembangunan.</span>
+    <span>Website terhubung ke Supabase. Layanan proxy masih dalam tahap pembangunan.</span>
   </div>
 </footer>`;
 
 document.body.insertAdjacentHTML('afterbegin', nav);
 document.body.insertAdjacentHTML('beforeend', footer);
 
-const activePage = {
-  home: 'home',
-  services: 'services',
-  checkout: 'checkout',
-  dashboard: 'dashboard',
-  help: 'help'
-}[page];
-
-$$('[data-nav]').forEach(link => {
-  if (link.dataset.nav === activePage) {
-    link.classList.add('active');
-  }
-});
-
 $('#menuBtn')?.addEventListener('click', () => {
   $('#navLinks')?.classList.toggle('open');
 });
 
 function money(value) {
-  const number = Number(value || 0);
-  return number === 0
-    ? 'GRATIS'
-    : 'Rp' + number.toLocaleString('id-ID');
+  const n = Number(value || 0);
+  return n === 0 ? 'GRATIS' : 'Rp' + n.toLocaleString('id-ID');
 }
 
 function durationText(minutes) {
@@ -77,13 +61,13 @@ function showNotice(element, message, success = false) {
 }
 
 function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, character => ({
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
     '"': '&quot;',
     "'": '&#39;'
-  })[character]);
+  })[c]);
 }
 
 function loadSupabase() {
@@ -105,9 +89,9 @@ function loadSupabase() {
       }
     };
 
-    script.onerror = () => {
-      reject(new Error('Tidak bisa memuat library Supabase.'));
-    };
+    script.onerror = () => reject(
+      new Error('Tidak bisa memuat library Supabase.')
+    );
 
     document.head.appendChild(script);
   });
@@ -127,7 +111,7 @@ async function startApp() {
     const { data, error } = await db
       .from('plans')
       .select('id,name,price,duration_minutes')
-      .order('price', { ascending: true });
+      .order('price');
 
     if (error) throw error;
     return data || [];
@@ -147,9 +131,7 @@ async function startApp() {
           box.innerHTML = plans.map(plan => `
             <article class="card price-card">
               <span class="pill">
-                ${Number(plan.price) === 0
-                  ? 'COBA GRATIS'
-                  : 'SEMUA PROTOKOL'}
+                ${Number(plan.price) === 0 ? 'COBA GRATIS' : 'SEMUA PROTOKOL'}
               </span>
               <h3>${escapeHTML(plan.name)}</h3>
               <div class="price">
@@ -167,9 +149,7 @@ async function startApp() {
               </ul>
               <button type="button" class="choosePlan"
                 data-plan="${escapeHTML(plan.id)}">
-                ${Number(plan.price) === 0
-                  ? 'Mulai trial'
-                  : 'Pilih durasi'}
+                ${Number(plan.price) === 0 ? 'Mulai trial' : 'Pilih durasi'}
               </button>
             </article>
           `).join('');
@@ -195,29 +175,27 @@ async function startApp() {
     section.innerHTML = `
       <div class="card">
         <h2>Akun NUSA PROXY</h2>
-        <p class="muted">
-          Daftar akun baru atau masuk menggunakan akun kamu.
-        </p>
+        <p class="muted">Daftar akun baru atau masuk menggunakan akun kamu.</p>
+
         <div id="accountStatus" class="notice">
-          Memeriksa koneksi akun...
+          Memeriksa akun...
         </div>
+
         <div id="authForms">
           <form id="registerForm" class="form">
             <h3>Daftar akun baru</h3>
             <div class="field">
               <label>Nama lengkap</label>
-              <input id="regName" required maxlength="100"
-                placeholder="Nama kamu">
+              <input id="regName" required maxlength="100">
             </div>
             <div class="field">
               <label>Email</label>
-              <input id="regEmail" type="email" required
-                placeholder="nama@email.com">
+              <input id="regEmail" type="email" required>
             </div>
             <div class="field">
-              <label>Password (minimal 8 karakter)</label>
+              <label>Password minimal 8 karakter</label>
               <input id="regPassword" type="password"
-                minlength="8" required placeholder="Buat password">
+                minlength="8" required>
             </div>
             <button type="submit">Daftar sekarang</button>
           </form>
@@ -228,30 +206,29 @@ async function startApp() {
             <h3>Login pelanggan</h3>
             <div class="field">
               <label>Email</label>
-              <input id="loginEmail" type="email" required
-                placeholder="nama@email.com">
+              <input id="loginEmail" type="email" required>
             </div>
             <div class="field">
               <label>Password</label>
-              <input id="loginPassword" type="password"
-                required placeholder="Password akun">
+              <input id="loginPassword" type="password" required>
             </div>
             <button type="submit">Login</button>
           </form>
-          <p class="small muted" id="authMessage"></p>
+
+          <p id="authMessage" class="small muted"></p>
         </div>
-        <button id="logoutBtn" class="secondary" hidden>
-          Logout
-        </button>
+
+        <button id="logoutBtn" class="secondary" hidden>Logout</button>
       </div>
     `;
 
     $('main')?.appendChild(section);
 
-    const status = $('#accountStatus');
     const message = $('#authMessage');
 
     async function updateAccount(user) {
+      const status = $('#accountStatus');
+
       if (user) {
         status.className = 'notice success';
         status.textContent = 'Login sebagai ' + user.email;
@@ -298,7 +275,7 @@ async function startApp() {
 
         message.textContent = data.session
           ? 'Pendaftaran berhasil. Kamu sudah login.'
-          : 'Pendaftaran berhasil. Periksa email untuk konfirmasi sebelum login.';
+          : 'Pendaftaran berhasil. Periksa email untuk konfirmasi.';
       } catch (error) {
         message.textContent = 'Pendaftaran gagal: ' + error.message;
       } finally {
@@ -321,7 +298,6 @@ async function startApp() {
 
         if (error) throw error;
 
-        message.textContent = 'Login berhasil.';
         location.href = 'dashboard.html';
       } catch (error) {
         message.textContent = 'Login gagal: ' + error.message;
@@ -341,7 +317,7 @@ async function startApp() {
     });
   }
 
-  // HALAMAN DASHBOARD
+  // DASHBOARD DAN HITUNG MUNDUR
   if (page === 'dashboard') {
     const trialButton = $('#trialBtn');
     const trialNotice = $('#trialNotice');
@@ -357,13 +333,11 @@ async function startApp() {
       const notice = document.createElement('div');
       notice.className = 'notice';
       notice.innerHTML =
-        'Kamu belum login. Silakan <a href="help.html"><u>login terlebih dahulu</u></a> untuk melihat akun.';
+        'Kamu belum login. Silakan <a href="help.html"><u>login terlebih dahulu</u></a>.';
 
       $('main')?.prepend(notice);
 
-      if (trialButton) {
-        trialButton.disabled = true;
-      }
+      if (trialButton) trialButton.disabled = true;
     } else {
       const account = document.createElement('section');
       account.className = 'section';
@@ -382,6 +356,9 @@ async function startApp() {
           <div id="subscriptionStatus" class="notice">
             Memuat data langganan...
           </div>
+          <div id="trialCountdown" class="notice" aria-live="polite">
+            Memeriksa sisa waktu...
+          </div>
         </div>
       `;
 
@@ -392,20 +369,31 @@ async function startApp() {
         location.href = 'index.html';
       });
 
-      try {
-        const { data, error } = await db
-          .from('subscriptions')
-          .select('status,started_at,expires_at,plans(name,price,duration_minutes)')
-          .eq('user_id', user.id)
-          .order('started_at', { ascending: false })
-          .limit(1);
+      let countdownTimer = null;
+      let refreshTimer = null;
 
-        if (error) throw error;
-
-        const subscription = data?.[0];
+      async function loadSubscription() {
         const target = $('#subscriptionStatus');
+        const countdown = $('#trialCountdown');
 
-        if (subscription) {
+        try {
+          const { data, error } = await db
+            .from('subscriptions')
+            .select('id,status,started_at,expires_at,plans(name,price,duration_minutes)')
+            .eq('user_id', user.id)
+            .order('started_at', { ascending: false })
+            .limit(1);
+
+          if (error) throw error;
+
+          const subscription = data?.[0];
+
+          if (!subscription) {
+            target.textContent = 'Belum ada langganan aktif.';
+            countdown.hidden = true;
+            return;
+          }
+
           $('#dashPlan').textContent =
             subscription.plans?.name || 'Langganan';
 
@@ -415,76 +403,133 @@ async function startApp() {
           $('#dashDuration').textContent =
             durationText(subscription.plans?.duration_minutes || 0);
 
-          const expired = subscription.expires_at &&
-            new Date(subscription.expires_at) <= new Date();
+          if (countdownTimer) clearInterval(countdownTimer);
 
-          target.textContent = expired
-            ? 'Trial atau langganan sudah kedaluwarsa.'
-            : 'Status langganan: ' + subscription.status;
-        } else {
-          target.textContent =
-            'Belum ada langganan. Silakan mulai trial atau pilih paket.';
-        }
-      } catch (error) {
-        $('#subscriptionStatus').textContent =
-          'Gagal membaca langganan: ' + error.message;
-      }
-    }
+          const expiry = subscription.expires_at
+            ? new Date(subscription.expires_at).getTime()
+            : null;
 
-    // TOMBOL TRIAL
-    if (trialButton) {
-      trialButton.addEventListener('click', async event => {
-        event.preventDefault();
+          function updateCountdown() {
+            if (subscription.status !== 'active') {
+              countdown.hidden = false;
+              countdown.className = 'notice';
+              countdown.textContent =
+                'Masa aktif sudah berakhir. Status: ' + subscription.status;
+              return;
+            }
 
-        if (trialButton.disabled) return;
+            if (!expiry || !Number.isFinite(expiry)) {
+              countdown.textContent = 'Waktu berakhir belum tersedia.';
+              return;
+            }
 
-        trialButton.disabled = true;
-        trialButton.textContent = 'Mengaktifkan trial...';
+            const remaining = expiry - Date.now();
 
-        showNotice(trialNotice, 'Sedang memproses permintaan trial...');
+            if (remaining <= 0) {
+              countdown.hidden = false;
+              countdown.className = 'notice';
+              countdown.textContent =
+                'Waktu habis. Menunggu pembaruan status dari server...';
+              target.textContent = 'Masa aktif telah berakhir.';
+              return;
+            }
 
-        try {
-          const { data, error } =
-            await db.functions.invoke('start-trial');
+            const seconds = Math.floor(remaining / 1000);
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
 
-          if (error) {
-            let errorMessage = error.message;
+            const formatted = hours > 0
+              ? `${hours} jam ${minutes} menit ${secs} detik`
+              : `${minutes} menit ${secs} detik`;
 
-            try {
-              const details = await error.context.json();
-              errorMessage = details.error || errorMessage;
-            } catch (_) {}
+            countdown.hidden = false;
+            countdown.className = 'notice success';
+            countdown.textContent = 'Sisa waktu aktif: ' + formatted;
 
-            throw new Error(errorMessage);
+            target.textContent = 'Status langganan: AKTIF';
           }
 
-          if (!data?.success) {
-            throw new Error(data?.error || 'Trial gagal diaktifkan.');
+          updateCountdown();
+          countdownTimer = setInterval(updateCountdown, 1000);
+
+          if (subscription.status === 'active') {
+            if (refreshTimer) clearInterval(refreshTimer);
+
+            refreshTimer = setInterval(() => {
+              loadSubscription();
+            }, 60000);
           }
-
-          showNotice(
-            trialNotice,
-            'Trial berhasil diaktifkan! Masa aktif 20 menit dimulai sekarang.',
-            true
-          );
-
-          trialButton.textContent = 'Trial berhasil diaktifkan';
-
-          setTimeout(() => location.reload(), 1500);
         } catch (error) {
+          target.textContent =
+            'Gagal membaca langganan: ' + error.message;
+
+          countdown.textContent =
+            'Tidak dapat memeriksa sisa waktu.';
+        }
+      }
+
+      await loadSubscription();
+
+      if (trialButton) {
+        trialButton.addEventListener('click', async event => {
+          event.preventDefault();
+
+          if (trialButton.disabled) return;
+
+          trialButton.disabled = true;
+          trialButton.textContent = 'Mengaktifkan trial...';
+
           showNotice(
             trialNotice,
-            'Gagal mengaktifkan trial: ' + error.message
+            'Sedang memproses permintaan trial...'
           );
 
-          trialButton.disabled = false;
-          trialButton.textContent = 'Mulai trial';
-        }
-      });
+          try {
+            const { data, error } =
+              await db.functions.invoke('start-trial');
+
+            if (error) {
+              let errorMessage = error.message;
+
+              try {
+                const details = await error.context.json();
+                errorMessage = details.error || errorMessage;
+              } catch (_) {}
+
+              throw new Error(errorMessage);
+            }
+
+            if (!data?.success) {
+              throw new Error(
+                data?.error || 'Trial gagal diaktifkan.'
+              );
+            }
+
+            showNotice(
+              trialNotice,
+              'Trial berhasil diaktifkan! Masa aktif 20 menit dimulai sekarang.',
+              true
+            );
+
+            trialButton.textContent = 'Trial berhasil diaktifkan';
+
+            await loadSubscription();
+          } catch (error) {
+            showNotice(
+              trialNotice,
+              'Gagal mengaktifkan trial: ' + error.message
+            );
+
+            trialButton.disabled = false;
+            trialButton.textContent = 'Mulai trial';
+          }
+        });
+      }
     }
   }
 
-  // HALAMAN CHECKOUT
+  // CHECKOUT
   if (page === 'checkout') {
     const { data: sessionData, error: sessionError } =
       await db.auth.getSession();
@@ -513,8 +558,7 @@ async function startApp() {
 
       if (submitButton) submitButton.disabled = true;
     } else {
-      const emailInput =
-        form?.querySelector('input[type="email"]');
+      const emailInput = form?.querySelector('input[type="email"]');
 
       if (emailInput) {
         emailInput.value = user.email || '';
@@ -532,15 +576,16 @@ async function startApp() {
       if (planError) {
         showNotice(notice, 'Gagal membaca paket: ' + planError.message);
       } else if (plan) {
-        $('#orderName').textContent = plan.name;
-        $('#orderDuration').textContent =
-          durationText(plan.duration_minutes);
-        $('#orderPrice').textContent = money(plan.price);
+        if ($('#orderName')) $('#orderName').textContent = plan.name;
+        if ($('#orderDuration')) {
+          $('#orderDuration').textContent =
+            durationText(plan.duration_minutes);
+        }
+        if ($('#orderPrice')) {
+          $('#orderPrice').textContent = money(plan.price);
+        }
       } else {
-        showNotice(
-          notice,
-          'Paket tidak ditemukan. Silakan kembali ke halaman Layanan dan pilih paket lagi.'
-        );
+        showNotice(notice, 'Paket tidak ditemukan. Silakan pilih paket lagi.');
       }
 
       form?.addEventListener('submit', event => {
@@ -548,13 +593,13 @@ async function startApp() {
 
         showNotice(
           notice,
-          'Akun berhasil dikenali. Pembayaran belum dapat diproses karena payment gateway dan sistem pesanan server belum dipasang.'
+          'Pembayaran belum dapat diproses karena payment gateway belum dipasang.'
         );
       });
     }
   }
 
-  // HALAMAN ADMIN: DATA MASIH DEMO
+  // ADMIN: DATA DEMO
   if (page === 'admin') {
     const rows = [
       ['NS001', 'demo@example.com', '203.0.113.10', 'Ditinjau'],
@@ -588,7 +633,8 @@ startApp().catch(error => {
 
   const notice = document.createElement('div');
   notice.className = 'notice';
-  notice.textContent = 'Koneksi Supabase gagal: ' + error.message;
+  notice.textContent =
+    'Koneksi Supabase gagal: ' + error.message;
 
   $('main')?.prepend(notice);
 });
