@@ -1,11 +1,13 @@
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
+
 const page = document.body.dataset.page;
 
 const SUPABASE_URL = 'https://jfeuqafkplaupfblvybn.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_IAGb-4w89Tldj8jopn0OFQ_e0YYdZpj';
 
+// NAVIGASI
 const nav = `
 <header class="topbar">
   <div class="wrap nav">
@@ -33,22 +35,47 @@ const foot = `
 document.body.insertAdjacentHTML('afterbegin', nav);
 document.body.insertAdjacentHTML('beforeend', foot);
 
-const active = {
-  home: 'home',
-  services: 'services',
-  checkout: 'checkout',
-  dashboard: 'dashboard',
-  help: 'help'
-}[page];
-
 $$('[data-nav]').forEach(a => {
-  if (a.dataset.nav === active) a.classList.add('active');
+  if (a.dataset.nav === page) a.classList.add('active');
 });
 
 $('#menuBtn')?.addEventListener('click', () => {
   $('#navLinks')?.classList.toggle('open');
 });
 
+// UTILITAS
+function money(n) {
+  return Number(n) === 0
+    ? 'GRATIS'
+    : 'Rp' + Number(n).toLocaleString('id-ID');
+}
+
+function durationText(minutes) {
+  if (minutes === 20) return '20 menit';
+  if (minutes === 1440) return '1 hari';
+  if (minutes === 10080) return '1 minggu';
+  if (minutes === 43200) return '1 bulan';
+  return `${minutes} menit`;
+}
+
+function showNotice(element, message, success = false) {
+  if (!element) return;
+  element.hidden = false;
+  element.textContent = message;
+  element.classList.toggle('success', success);
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[c]);
+}
+
+// MEMUAT SUPABASE
 function loadSupabase() {
   return new Promise((resolve, reject) => {
     if (window.supabase?.createClient) {
@@ -76,36 +103,6 @@ function loadSupabase() {
   });
 }
 
-const money = n => Number(n) === 0
-  ? 'GRATIS'
-  : 'Rp' + Number(n).toLocaleString('id-ID');
-
-const durationText = minutes => {
-  if (minutes === 20) return '20 menit';
-  if (minutes === 1440) return '1 hari';
-  if (minutes === 10080) return '1 minggu';
-  if (minutes === 43200) return '1 bulan';
-  return `${minutes} menit`;
-};
-
-function showNotice(element, message, success = false) {
-  if (!element) return;
-
-  element.hidden = false;
-  element.textContent = message;
-  element.classList.toggle('success', success);
-}
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[c]);
-}
-
 async function startApp() {
   const library = await loadSupabase();
 
@@ -116,7 +113,7 @@ async function startApp() {
 
   window.nusaSupabase = db;
 
-  // MEMBACA PAKET DARI DATABASE
+  // MEMBACA PAKET
   async function getPlans() {
     const { data, error } = await db
       .from('plans')
@@ -124,7 +121,6 @@ async function startApp() {
       .order('price', { ascending: true });
 
     if (error) throw error;
-
     return data || [];
   }
 
@@ -134,6 +130,8 @@ async function startApp() {
 
     try {
       const plans = await getPlans();
+
+      if (!box) return;
 
       if (!plans.length) {
         box.textContent = 'Belum ada paket tersedia.';
@@ -178,11 +176,13 @@ async function startApp() {
       });
 
     } catch (error) {
-      box.textContent = 'Gagal membaca paket: ' + error.message;
+      if (box) {
+        box.textContent = 'Gagal membaca paket: ' + error.message;
+      }
     }
   }
 
-  // HALAMAN BANTUAN DAN PROFIL
+  // HALAMAN AKUN: DAFTAR DAN LOGIN
   if (page === 'help') {
     const section = document.createElement('section');
     section.className = 'section';
@@ -200,6 +200,7 @@ async function startApp() {
         </div>
 
         <div id="authForms">
+
           <form id="registerForm" class="form">
             <h3>Daftar akun baru</h3>
 
@@ -283,7 +284,7 @@ async function startApp() {
       updateAccount(session?.user || null);
     });
 
-    // DAFTAR AKUN
+    // DAFTAR
     $('#registerForm').addEventListener('submit', async e => {
       e.preventDefault();
 
@@ -292,31 +293,24 @@ async function startApp() {
       message.textContent = 'Sedang membuat akun...';
 
       try {
-        const fullName = $('#regName').value.trim();
-        const email = $('#regEmail').value.trim();
-        const password = $('#regPassword').value;
-
         const { data, error } = await db.auth.signUp({
-          email,
-          password,
+          email: $('#regEmail').value.trim(),
+          password: $('#regPassword').value,
           options: {
-            data: { full_name: fullName }
+            data: {
+              full_name: $('#regName').value.trim()
+            }
           }
         });
 
         if (error) throw error;
 
-        if (data.session) {
-          message.textContent =
-            'Pendaftaran berhasil. Kamu sudah login.';
-        } else {
-          message.textContent =
-            'Pendaftaran berhasil. Periksa email untuk konfirmasi sebelum login.';
-        }
+        message.textContent = data.session
+          ? 'Pendaftaran berhasil. Kamu sudah login.'
+          : 'Pendaftaran berhasil. Periksa email untuk konfirmasi sebelum login.';
 
       } catch (error) {
-        message.textContent =
-          'Pendaftaran gagal: ' + error.message;
+        message.textContent = 'Pendaftaran gagal: ' + error.message;
       } finally {
         button.disabled = false;
       }
@@ -338,7 +332,6 @@ async function startApp() {
 
         if (error) throw error;
 
-        message.textContent = 'Login berhasil.';
         location.href = 'dashboard.html';
 
       } catch (error) {
@@ -371,6 +364,247 @@ async function startApp() {
 
     if (!user) {
       const notice = document.createElement('div');
+      notice.className = 'notice';
+      notice.innerHTML =
+        'Kamu belum login. Silakan <a href="help.html"><u>login terlebih dahulu</u></a>.';
+
+      $('main')?.prepend(notice);
+
+      const trialButton = $('#trialBtn');
+      if (trialButton) trialButton.disabled = true;
+
+    } else {
+      const account = document.createElement('section');
+      account.className = 'section';
+
+      account.innerHTML = `
+        <div class="card">
+          <div class="eyebrow">AKUN PELANGGAN</div>
+          <h3>${escapeHTML(user.email)}</h3>
+
+          <p class="muted small">
+            ID pelanggan: ${escapeHTML(user.id)}
+          </p>
+
+          <a class="btn secondary" href="help.html">Kelola akun</a>
+
+          <button id="dashLogout" class="secondary">Logout</button>
+
+          <div id="subscriptionStatus" class="notice">
+            Memuat data langganan...
+          </div>
+        </div>
+      `;
+
+      $('main')?.prepend(account);
+
+      $('#dashLogout').addEventListener('click', async () => {
+        await db.auth.signOut();
+        location.href = 'index.html';
+      });
+
+      // BACA LANGGANAN
+      try {
+        const { data, error } = await db
+          .from('subscriptions')
+          .select('status,started_at,expires_at,plans(name,price,duration_minutes)')
+          .eq('user_id', user.id)
+          .order('started_at', { ascending: false })
+          .limit(1);
+
+        if (error) throw error;
+
+        const subscription = data?.[0];
+        const target = $('#subscriptionStatus');
+
+        if (subscription) {
+          $('#dashPlan').textContent =
+            subscription.plans?.name || 'Langganan';
+
+          $('#dashPrice').textContent =
+            money(subscription.plans?.price || 0);
+
+          $('#dashDuration').textContent =
+            durationText(subscription.plans?.duration_minutes || 0);
+
+          const expired =
+            subscription.expires_at &&
+            new Date(subscription.expires_at) <= new Date();
+
+          target.textContent = expired
+            ? 'Trial atau langganan sudah kedaluwarsa.'
+            : 'Status langganan: ' + subscription.status;
+
+        } else {
+          target.textContent =
+            'Belum ada langganan. Silakan mulai trial atau pilih paket.';
+        }
+
+      } catch (error) {
+        $('#subscriptionStatus').textContent =
+          'Gagal membaca langganan: ' + error.message;
+      }
+    }
+
+    // AKTIVASI TRIAL
+    $('#trialBtn')?.addEventListener('click', async () => {
+      const button = $('#trialBtn');
+      const notice = $('#trialNotice');
+
+      if (!user) {
+        showNotice(notice, 'Silakan login terlebih dahulu.');
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Mengaktifkan trial...';
+
+      try {
+        const { data, error } =
+          await db.functions.invoke('start-trial');
+
+        if (error) {
+          let message = error.message;
+
+          try {
+            const details = await error.context.json();
+            message = details.error || message;
+          } catch (_) {}
+
+          throw new Error(message);
+        }
+
+        if (!data?.success) {
+          throw new Error(data?.error || 'Trial gagal diaktifkan.');
+        }
+
+        showNotice(
+          notice,
+          'Trial berhasil diaktifkan! Masa aktif 20 menit dimulai sekarang.',
+          true
+        );
+
+        button.textContent = 'Trial berhasil diaktifkan';
+
+        setTimeout(() => location.reload(), 1500);
+
+      } catch (error) {
+        showNotice(notice, error.message);
+        button.disabled = false;
+        button.textContent = 'Mulai trial';
+      }
+    });
+  }
+
+  // HALAMAN CHECKOUT
+  if (page === 'checkout') {
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const user = sessionData.session?.user;
+    const form = $('#checkoutForm');
+    const notice = $('#checkoutNotice');
+
+    if (!user) {
+      showNotice(
+        notice,
+        'Silakan login terlebih dahulu melalui halaman Bantuan & Profil.'
+      );
+
+      const link = document.createElement('a');
+      link.href = 'help.html';
+      link.className = 'btn secondary';
+      link.textContent = 'Login / Daftar';
+
+      form?.appendChild(link);
+
+      const submitButton =
+        form?.querySelector('button[type="submit"]');
+
+      if (submitButton) submitButton.disabled = true;
+
+    } else {
+      const emailInput =
+        form?.querySelector('input[type="email"]');
+
+      if (emailInput) {
+        emailInput.value = user.email || '';
+        emailInput.readOnly = true;
+      }
+
+      const selectedPlanId = localStorage.getItem('np_plan');
+
+      const { data: plan, error: planError } = await db
+        .from('plans')
+        .select('id,name,price,duration_minutes')
+        .eq('id', selectedPlanId)
+        .maybeSingle();
+
+      if (planError) {
+        showNotice(notice, 'Gagal membaca paket: ' + planError.message);
+
+      } else if (plan) {
+        $('#orderName').textContent = plan.name;
+        $('#orderDuration').textContent =
+          durationText(plan.duration_minutes);
+        $('#orderPrice').textContent = money(plan.price);
+
+      } else {
+        showNotice(
+          notice,
+          'Paket tidak ditemukan. Silakan pilih paket lagi.'
+        );
+      }
+
+      form?.addEventListener('submit', e => {
+        e.preventDefault();
+
+        showNotice(
+          notice,
+          'Pembayaran belum dapat diproses karena payment gateway belum dipasang.'
+        );
+      });
+    }
+  }
+
+  // HALAMAN ADMIN: DATA DEMO
+  if (page === 'admin' && $('#riskRows')) {
+    const rows = [
+      ['NS001', 'demo@example.com', '203.0.113.10', 'Ditinjau'],
+      ['NS002', 'sample@example.com', '198.51.100.7', 'Normal'],
+      ['NS003', 'test@example.com', '203.0.113.10', 'Perlu pemeriksaan']
+    ];
+
+    $('#riskRows').innerHTML = rows.map(r => `
+      <tr>
+        <td>${r[0]}</td>
+        <td>${r[1]}</td>
+        <td>${r[2]}</td>
+        <td>
+          <span class="status ${r[3] === 'Normal' ? '' : 'warn'}">
+            ${r[3]}
+          </span>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  console.log('NUSA PROXY: Supabase berhasil terhubung.');
+}
+
+// MENANGKAP ERROR
+startApp().catch(error => {
+  console.error('NUSA PROXY ERROR:', error);
+
+  const notice = document.createElement('div');
+  notice.className = 'notice';
+  notice.textContent = 'Koneksi Supabase gagal: ' + error.message;
+
+  $('main')?.prepend(notice);
+});
+iv');
       notice.className = 'notice';
 
       notice.innerHTML =
