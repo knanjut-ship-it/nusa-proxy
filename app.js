@@ -7,17 +7,31 @@ const page = document.body.dataset.page;
 const SUPABASE_URL = 'https://jfeuqafkplaupfblvybn.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_IAGb-4w89Tldj8jopn0OFQ_e0YYdZpj';
 
-const nav = `
+const nav = page === 'home' ? `
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">NUSA <b>PROXY</b></a>
+    <button class="menu" id="menuBtn" type="button">☰</button>
+    <nav class="links" id="navLinks">
+      <a href="#mode">Mode</a>
+      <a href="#hunting">Cara pakai</a>
+      <a href="#harga">Harga</a>
+      <a href="#top">App</a>
+      <a href="#tanya">Tanya jawab</a>
+      <a href="help.html">Masuk</a>
+    </nav>
+  </div>
+</header>` : `
 <header class="topbar">
   <div class="wrap nav">
     <a class="brand" href="index.html">NUSA <b>PROXY</b></a>
     <button class="menu" id="menuBtn" type="button">☰</button>
     <nav class="links" id="navLinks">
       <a href="index.html">Beranda</a>
-      <a href="services.html">Layanan & paket</a>
+      <a href="services.html">Paket akun</a>
       <a href="checkout.html">Pembayaran</a>
       <a href="dashboard.html">Ruang kendali</a>
-      <a href="help.html">Akun & bantuan</a>
+      <a href="help.html">Masuk / Daftar</a>
     </nav>
   </div>
 </header>`;
@@ -145,10 +159,9 @@ async function startApp() {
                 Akses seluruh protokol NUSA PROXY dalam satu layanan.
               </p>
               <ul class="list">
-                <li>SOCKS5</li>
-                <li>HTTP / HTTPS</li>
-                <li>SSH Tunnel</li>
-                <li>WireGuard & OpenVPN</li>
+                <li>Delapan mode hunting</li>
+                <li>Pantau masa aktif akun</li>
+                <li>Dukungan pengelolaan akun</li>
               </ul>
               <button type="button" class="choosePlan"
                 data-plan="${escapeHTML(plan.id)}">
