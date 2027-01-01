@@ -112,7 +112,8 @@
         event.preventDefault();
         const ip = document.getElementById('targetIp').value.trim();
         const notice = document.getElementById('huntNotice');
-        const valid = /^(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)(?:\\.(?!$)|$)){4}$/.test(ip);
+        const parts = ip.split('.');
+        const valid = parts.length === 4 && parts.every(part => /^\\d{1,3}$/.test(part) && Number(part) <= 255);
         notice.hidden = false;
         notice.textContent = valid
           ? 'Format IP diterima. Mesin hunting belum terhubung, jadi hasil IP nyata belum dapat dicari.'
