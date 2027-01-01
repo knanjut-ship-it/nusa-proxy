@@ -113,11 +113,26 @@ function loadSupabase() {
       const script = document.createElement('script');
       script.src = sources[index++];
       script.async = true;
+      let settled = false;
+      const timeout = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        script.remove();
+        loadNext();
+      }, 12000);
       script.onload = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeout);
         if (window.supabase?.createClient) resolve(window.supabase);
         else loadNext();
       };
-      script.onerror = loadNext;
+      script.onerror = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeout);
+        loadNext();
+      };
       document.head.appendChild(script);
     };
 
@@ -229,7 +244,7 @@ async function startApp() {
           password: $('#loginPassword').value
         });
         if (error) throw error;
-        location.href = 'dashboard.html';
+        location.href = 'index.html';
       } catch (error) {
         message.textContent = 'Login gagal: ' + error.message;
       } finally {
@@ -589,10 +604,18 @@ async function startApp() {
 startApp().catch(error => {
   console.error('NUSA PROXY ERROR:', error);
 
+  const message = $('#authMessage');
+  const status = $('#accountStatus');
+  const detail = 'Koneksi akun gagal: ' + error.message +
+    '. Muat ulang halaman atau coba jaringan lain.';
+  if (message) message.textContent = detail;
+  if (status) {
+    status.textContent = detail;
+    status.className = 'notice';
+  }
+
   const notice = document.createElement('div');
   notice.className = 'notice';
-  notice.textContent =
-    'Koneksi Supabase gagal: ' + error.message;
-
+  notice.textContent = detail;
   $('main')?.prepend(notice);
 });
