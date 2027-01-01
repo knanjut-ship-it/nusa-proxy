@@ -94,23 +94,34 @@ function loadSupabase() {
       return;
     }
 
-    const script = document.createElement('script');
-    script.src =
-      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+    const sources = [
+      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',
+      'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js'
+    ];
+    let index = 0;
 
-    script.onload = () => {
+    const loadNext = () => {
       if (window.supabase?.createClient) {
         resolve(window.supabase);
-      } else {
-        reject(new Error('Library Supabase gagal dimuat.'));
+        return;
       }
+      if (index >= sources.length) {
+        reject(new Error('Library Supabase gagal dimuat dari kedua CDN. Periksa koneksi internet atau pemblokir konten.'));
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = sources[index++];
+      script.async = true;
+      script.onload = () => {
+        if (window.supabase?.createClient) resolve(window.supabase);
+        else loadNext();
+      };
+      script.onerror = loadNext;
+      document.head.appendChild(script);
     };
 
-    script.onerror = () => reject(
-      new Error('Tidak bisa memuat library Supabase.')
-    );
-
-    document.head.appendChild(script);
+    loadNext();
   });
 }
 
