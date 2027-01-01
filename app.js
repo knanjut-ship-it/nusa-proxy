@@ -14,10 +14,10 @@ const nav = `
     <button class="menu" id="menuBtn" type="button">☰</button>
     <nav class="links" id="navLinks">
       <a href="index.html">Beranda</a>
-      <a href="services.html">Layanan</a>
+      <a href="services.html">Layanan & paket</a>
       <a href="checkout.html">Pembayaran</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="help.html">Bantuan & Profil</a>
+      <a href="dashboard.html">Ruang kendali</a>
+      <a href="help.html">Akun & bantuan</a>
     </nav>
   </div>
 </header>`;
@@ -33,6 +33,9 @@ const footer = `
 
 document.body.insertAdjacentHTML('afterbegin', nav);
 document.body.insertAdjacentHTML('beforeend', footer);
+
+const currentLink = [...$('#navLinks a')].find(link => link.getAttribute('href') === (page === 'home' ? 'index.html' : page + '.html'));
+currentLink?.classList.add('active');
 
 $('#menuBtn')?.addEventListener('click', () => {
   $('#navLinks')?.classList.toggle('open');
