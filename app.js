@@ -77,6 +77,16 @@ function showNotice(element, message, success = false) {
   element.classList.toggle('success', success);
 }
 
+function withTimeout(promise, ms, label) {
+  let timer;
+  return Promise.race([
+    Promise.resolve(promise),
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(label)), ms);
+    })
+  ]).finally(() => clearTimeout(timer));
+}
+
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;',
@@ -203,7 +213,9 @@ async function startApp() {
   if (page === 'help') {
     const message = $('#authMessage');
     const status = $('#accountStatus');
-    const { data: sessionData, error: sessionError } = await db.auth.getSession();
+    const { data: sessionData, error: sessionError } = await withTimeout(
+      db.auth.getSession(), 12000, 'Pemeriksaan sesi terlalu lama. Coba muat ulang halaman.'
+    );
     if (sessionError) throw sessionError;
 
     if (sessionData.session?.user) {
@@ -215,17 +227,7 @@ async function startApp() {
       status.textContent = 'Siap. Masukkan email dan password untuk login.';
     }
 
-    db.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN' && session?.user) {
-        status.textContent = 'Login berhasil. Mengalihkan ke NUSA PROXY...';
-        status.className = 'notice success';
-        location.replace('index.html');
-      }
-    });
-
-    // Handler login dipasang lebih awal di bawah agar tombol tetap merespons
-    // meskipun pemeriksaan sesi awal membutuhkan waktu.
-
+    // Login ditangani satu kali oleh handler sinkron di bagian bawah file.
     $('#logoutBtn')?.addEventListener('click', async () => {
       const { error } = await db.auth.signOut();
       if (error) message.textContent = error.message;
@@ -587,14 +589,24 @@ if (document.body.dataset.page === 'help') {
     if (message) message.textContent = 'Memeriksa koneksi akun...';
     if (status) status.textContent = 'Menghubungkan ke layanan akun NUSA PROXY...';
     try {
-      const db = await window.nusaClientPromise;
-      const { error } = await db.auth.signInWithPassword({
-        email: document.querySelector('#loginEmail').value.trim(),
-        password: document.querySelector('#loginPassword').value
-      });
+      const db = await withTimeout(
+        window.nusaClientPromise, 15000,
+        'Koneksi layanan akun terlalu lama. Periksa internet lalu coba lagi.'
+      );
+      const { error } = await withTimeout(
+        db.auth.signInWithPassword({
+          email: document.querySelector('#loginEmail').value.trim(),
+          password: document.querySelector('#loginPassword').value
+        }),
+        20000,
+        'Server login tidak merespons. Coba lagi beberapa saat.'
+      );
       if (error) throw error;
-      if (status) status.textContent = 'Login berhasil. Mengalihkan ke halaman utama...';
-      location.replace('index.html');
+      if (status) {
+        status.textContent = 'Login berhasil. Mengalihkan ke halaman utama...';
+        status.className = 'notice success';
+      }
+      location.href = 'index.html';
     } catch (error) {
       if (message) message.textContent = 'Login gagal: ' + (error?.message || 'Terjadi kesalahan.');
       if (status) status.textContent = 'Login belum berhasil. Periksa pesan di bawah.';
