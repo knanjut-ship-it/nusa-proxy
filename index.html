@@ -33,25 +33,31 @@
     </section>
 
     <section class="section" id="mode">
-      <div class="section-heading"><div><div class="eyebrow">PILIH METODE NUSA MATCH</div><h2>8 mode pencocokan IP</h2><p class="muted">Pilih satu mode untuk menentukan kriteria kecocokan IP.</p></div></div>
+      <div class="section-heading"><div><div class="eyebrow">PILIH METODE NUSA MATCH</div><h2>8 MODE HUNTING</h2><p class="muted">Pilih satu, lihat IP mana yang cocok untuk target.</p></div></div>
       <div class="mode-grid">
         <button class="mode-card selected" type="button" data-mode="NUSA Otomatis"><span class="mode-icon">✦</span><b>NUSA Otomatis</b><small>Paling mirip</small></button>
         <button class="mode-card" type="button" data-mode="NUSA Presisi"><span class="mode-icon">ϟ</span><b>NUSA Presisi</b><small>Paling ketat</small></button>
-        <button class="mode-card" type="button" data-mode="Kota Sejalan"><span class="mode-icon">⌖</span><b>Kota Sejalan</b><small>Satu kota</small></button>
-        <button class="mode-card" type="button" data-mode="Jaringan Sejalur"><span class="mode-icon">⌘</span><b>Jaringan Sejalur</b><small>Satu ASN</small></button>
-        <button class="mode-card" type="button" data-mode="Negara Sejalan"><span class="mode-icon">◎</span><b>Negara Sejalan</b><small>Satu negara</small></button>
-        <button class="mode-card" type="button" data-mode="Atur Kriteria"><span class="mode-icon">⚙</span><b>Atur Kriteria</b><small>Atur sendiri</small></button>
-        <button class="mode-card" type="button" data-mode="Pemetaan IPv6"><span class="mode-icon">⇄</span><b>Pemetaan IPv6</b><small>IPv6 ke IPv4</small></button>
-        <button class="mode-card" type="button" data-mode="IP Server & VPN"><span class="mode-icon">▣</span><b>IP Server & VPN</b><small>IP server</small></button>
-      </div>
-    </section>
+        <button class="mode-card" type="button" data-mode="Incar Kota"><span class="mode-icon">⌖</span><b>Incar Kota</b><small>Satu kota</small></button>
+        <button class="mode-card" type="button" data-mode="Incar Jaringan"><span class="mode-icon">⌘</span><b>Incar Jaringan</b><small>Satu ASN</small></button>
+        <button class="mode-card" type="button" data-mode="Badai negara"><span class="mode-icon">◎</span><b>Badai negara</b><small>Satu negara</small></button>
+        <button class="mode-card" type="button" data-mode="Mode manual"><span class="mode-icon">⚙</span><b>Mode manual</b><small>Atur sendiri</small></button>
+        <button class="mode-card" type="button" data-mode="Ubah IPv6"><span class="mode-icon">⇄</span><b>Ubah IPv6</b><small>IPv6 to IPv4</small></button>
+        <button class="mode-card" type="button" data-mode="Hosting/VPN"><span class="mode-icon">▣</span><b>Hosting/VPN</b><small>IP server</small><em class="new-tag">BARU</em></button>
+      </div>    </section>
 
     <section class="section hunt-section" id="pencocokan IP">
-      <div class="section-heading"><div><div class="eyebrow">MULAI PENCARIAN</div><h2>Masukkan IP target</h2><p class="muted">Sistem produksi nantinya membaca lokasi dan jaringan target untuk menyusun kriteria pencarian.</p></div><span class="status warn">Mesin pencocokan IP belum aktif</span></div>
+      <div class="section-heading"><div><div class="eyebrow">MULAI PENCARIAN</div><h2>IP target</h2><p class="muted">Sistem membaca negara, kota, ASN, dan jaringan target, lalu mencarikan IP dengan blok paling mirip.</p></div><span class="status warn">Mesin pencocokan IP belum aktif</span></div>
       <div class="hunt-form-card">
         <form id="huntForm" class="hunt-form">
-          <label for="targetIp">IP target</label>
-          <div class="hunt-input-row"><input id="targetIp" name="targetIp" placeholder="Contoh: 192.0.2.140" autocomplete="off" required><button type="submit">Periksa IP <span>→</span></button></div>
+          <label for="targetIp">IP yang Dicari</label>
+          <div class="nusa-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="hunt-input-row"><input id="targetIp" name="targetIp" placeholder="Masukkan alamat IP target..." autocomplete="off" required><button type="submit">Mulai Hunting <span>→</span></button></div>
+          <div class="hunt-preferences">
+            <div class="field"><label for="targetCountry">Negara yang diutamakan</label><input id="targetCountry" name="targetCountry" placeholder="Contoh: Indonesia"></div>
+            <div class="field"><label for="targetCity">Kota yang diutamakan</label><input id="targetCity" name="targetCity" placeholder="Contoh: Jakarta"></div>
+            <div class="field"><label for="targetAsn">ASN yang diutamakan</label><input id="targetAsn" name="targetAsn" placeholder="Contoh: AS7713"></div>
+            <div class="field"><label for="targetAddress">Alamat IP yang diutamakan</label><input id="targetAddress" name="targetAddress" placeholder="Contoh: 103.XX.XX.XX"></div>
+          </div>
           <div class="hunt-selected">Mode dipilih: <b id="selectedMode">NUSA Otomatis</b></div>
           <div id="huntNotice" class="notice" hidden></div>
         </form>
@@ -60,9 +66,7 @@
           <div class="result-empty"><span>⌁</span><b>Belum ada hasil</b><small>Masukkan IP target. Hasil IP nyata akan tampil setelah API pencocokan IP dan port akun terhubung.</small></div>
         </div>
       </div>
-    </section>
-
-    <section class="section">
+    </section>  <section class="section">
       <div class="section-heading"><div><div class="eyebrow">CARA KERJA</div><h2>Tiga langkah, IP terpasang</h2></div></div>
       <div class="steps hunt-steps">
         <div class="step"><b>01</b><strong>Tempel IP target</strong><p>Masukkan IP yang ingin kamu jadikan acuan, misalnya IP lama milikmu.</p></div>
