@@ -3,75 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="NUSA PROXY - panel layanan dan pengelolaan akun">
-  <title>NUSA PROXY | Ruang Kendali</title>
+  <meta name="description" content="NUSA PROXY — panel IP hunting dan pengelolaan akun proxy.">
+  <title>NUSA PROXY | IP Hunting</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
-  <main class="wrap home-dashboard">
-    <section class="home-welcome">
-      <div>
-        <div class="eyebrow">NUSA PROXY CONTROL PANEL</div>
-        <h1>Ruang kendali</h1>
-        <p class="muted">Selamat datang di panel NUSA PROXY. Pantau akun dan akses layanan dari satu tempat.</p>
+  <main class="wrap stromz-home">
+    <section class="hunt-hero" id="top">
+      <div class="hunt-copy">
+        <div class="eyebrow">NUSA PROXY · IP HUNTING</div>
+        <h1>Sambar IP yang paling mirip <span>target.</span></h1>
+        <p class="lead">Tempel IP target, pilih mode, lalu lihat kriteria IP yang ingin kamu cocokkan. Hasil hunting dan koneksi otomatis akan aktif setelah mesin server terpasang.</p>
+        <div class="actions">
+          <a class="btn" href="help.html">Masuk / Daftar</a>
+          <a class="btn secondary" href="#hunting">Coba sambaran</a>
+        </div>
+        <div class="hunt-tags"><span>8 mode hunting</span><span>Senegara</span><span>Satu ASN</span><span>Blok IP mirip</span></div>
       </div>
-      <a class="btn" href="services.html">＋ Lihat paket layanan</a>
-    </section>
-
-    <section class="home-summary">
-      <article class="home-stat home-stat-main">
-        <div class="home-stat-top"><span class="home-stat-icon">◉</span><span class="status warn">Belum terhubung</span></div>
-        <div class="eyebrow">STATUS LAYANAN</div>
-        <h2>Menunggu aktivasi server</h2>
-        <p class="muted small">Layanan proxy akan tampil aktif setelah infrastruktur server dikonfigurasi.</p>
-      </article>
-      <article class="home-stat">
-        <div class="home-stat-top"><span class="home-stat-icon">▣</span><span class="pill">AKUN</span></div>
-        <div class="eyebrow">PAKET SAYA</div>
-        <h2>Belum berlangganan</h2>
-        <p class="muted small">Pilih paket untuk melihat pilihan durasi dan harga.</p>
-        <a class="text-link" href="services.html">Jelajahi paket →</a>
-      </article>
-      <article class="home-stat">
-        <div class="home-stat-top"><span class="home-stat-icon">◷</span><span class="pill">TRIAL</span></div>
-        <div class="eyebrow">COBA GRATIS</div>
-        <h2>20 menit</h2>
-        <p class="muted small">Trial tersedia sesuai ketentuan akun.</p>
-        <a class="text-link" href="dashboard.html">Buka ruang kendali →</a>
-      </article>
-    </section>
-
-    <section class="home-columns">
-      <div class="home-panel">
-        <div class="home-panel-head">
-          <div><div class="eyebrow">AKSES CEPAT</div><h2>Kelola layanan</h2></div>
-          <span class="muted small">Pintasan</span>
-        </div>
-        <div class="home-shortcuts">
-          <a class="home-shortcut" href="services.html"><span class="shortcut-icon">＋</span><span><b>Layanan & paket</b><small>Pilih paket dan durasi</small></span><i>›</i></a>
-          <a class="home-shortcut" href="dashboard.html"><span class="shortcut-icon">▦</span><span><b>Ruang kendali</b><small>Status akun dan langganan</small></span><i>›</i></a>
-          <a class="home-shortcut" href="checkout.html"><span class="shortcut-icon">▤</span><span><b>Pembayaran</b><small>Lihat proses checkout</small></span><i>›</i></a>
-          <a class="home-shortcut" href="help.html"><span class="shortcut-icon">?</span><span><b>Akun & bantuan</b><small>Login, daftar, dan bantuan</small></span><i>›</i></a>
-        </div>
-      </div>
-
-      <div class="home-panel">
-        <div class="home-panel-head">
-          <div><div class="eyebrow">INFORMASI SISTEM</div><h2>Status platform</h2></div>
-          <span class="status warn">Persiapan</span>
-        </div>
-        <div class="system-row"><span><i class="system-dot"></i> Website NUSA PROXY</span><b class="system-ok">Online</b></div>
-        <div class="system-row"><span><i class="system-dot pending"></i> Server proxy</span><b class="system-pending">Belum dikonfigurasi</b></div>
-        <div class="system-row"><span><i class="system-dot pending"></i> Gateway pembayaran</span><b class="system-pending">Belum tersedia</b></div>
-        <p class="muted small home-footnote">Status ini menjelaskan kesiapan platform, bukan status koneksi VPN pada perangkat.</p>
+      <div class="hunt-preview">
+        <div class="preview-top"><span class="live-dot"></span> NUSA HUNT ENGINE <span class="preview-state">PREVIEW</span></div>
+        <div class="preview-ip-label">CONTOH IP TARGET</div>
+        <div class="preview-ip">192.0.2.140</div>
+        <div class="preview-match"><span>Negara</span><b>Indonesia</b><i>Prioritas</i></div>
+        <div class="preview-match"><span>Kota</span><b>Jakarta</b><i>Prioritas</i></div>
+        <div class="preview-match"><span>Jaringan</span><b>AS64500</b><i>Prioritas</i></div>
+        <div class="preview-match"><span>Alamat contoh</span><b>198.18.24.7</b><i>Demo</i></div>
+        <p class="small muted">Data ilustrasi — bukan hasil pencarian IP nyata.</p>
       </div>
     </section>
 
-    <section class="home-bottom-banner">
-      <div><div class="eyebrow">BUTUH AKUN?</div><h2>Mulai dari satu akun NUSA PROXY</h2><p class="muted">Masuk atau daftar untuk mengelola akun dan langganan.</p></div>
-      <a class="btn secondary" href="help.html">Masuk / Daftar →</a>
+    <section class="section" id="mode">
+      <div class="section-heading"><div><div class="eyebrow">PILIH GAYA HUNTING</div><h2>8 mode hunting</h2><p class="muted">Pilih satu mode untuk menentukan kriteria kecocokan IP.</p></div></div>
+      <div class="mode-grid">
+        <button class="mode-card selected" type="button" data-mode="Sambar Otomatis"><span class="mode-icon">✦</span><b>Sambar Otomatis</b><small>Paling mirip</small></button>
+        <button class="mode-card" type="button" data-mode="Petir Presisi"><span class="mode-icon">ϟ</span><b>Petir Presisi</b><small>Paling ketat</small></button>
+        <button class="mode-card" type="button" data-mode="Incar Kota"><span class="mode-icon">⌖</span><b>Incar Kota</b><small>Satu kota</small></button>
+        <button class="mode-card" type="button" data-mode="Incar Jaringan"><span class="mode-icon">⌘</span><b>Incar Jaringan</b><small>Satu ASN</small></button>
+        <button class="mode-card" type="button" data-mode="Badai Negara"><span class="mode-icon">◎</span><b>Badai Negara</b><small>Satu negara</small></button>
+        <button class="mode-card" type="button" data-mode="Racik Bebas"><span class="mode-icon">⚙</span><b>Racik Bebas</b><small>Atur sendiri</small></button>
+        <button class="mode-card" type="button" data-mode="Ubah IPv6"><span class="mode-icon">⇄</span><b>Ubah IPv6</b><small>IPv6 ke IPv4</small></button>
+        <button class="mode-card" type="button" data-mode="Hosting / VPN"><span class="mode-icon">▣</span><b>Hosting / VPN</b><small>IP server</small></button>
+      </div>
     </section>
+
+    <section class="section hunt-section" id="hunting">
+      <div class="section-heading"><div><div class="eyebrow">MULAI HUNTING</div><h2>Masukkan IP target</h2><p class="muted">Sistem produksi nantinya membaca lokasi dan jaringan target untuk menyusun kriteria pencarian.</p></div><span class="status warn">Mesin hunting belum aktif</span></div>
+      <div class="hunt-form-card">
+        <form id="huntForm" class="hunt-form">
+          <label for="targetIp">IP target</label>
+          <div class="hunt-input-row"><input id="targetIp" name="targetIp" placeholder="Contoh: 192.0.2.140" autocomplete="off" required><button type="submit">Periksa IP <span>→</span></button></div>
+          <div class="hunt-selected">Mode dipilih: <b id="selectedMode">Sambar Otomatis</b></div>
+          <div id="huntNotice" class="notice" hidden></div>
+        </form>
+        <div class="hunt-result">
+          <div class="result-head"><span>HASIL HUNTING</span><span class="status off">Menunggu server</span></div>
+          <div class="result-empty"><span>⌁</span><b>Belum ada hasil</b><small>Masukkan IP target. Hasil IP nyata akan tampil setelah API hunting dan port akun terhubung.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><div><div class="eyebrow">CARA KERJA</div><h2>Tiga langkah, IP terpasang</h2></div></div>
+      <div class="steps hunt-steps">
+        <div class="step"><b>01</b><strong>Tempel IP target</strong><p>Masukkan IP yang ingin kamu jadikan acuan, misalnya IP lama milikmu.</p></div>
+        <div class="step"><b>02</b><strong>Pilih mode</strong><p>Tentukan kriteria: kota, jaringan, negara, atau mode otomatis.</p></div>
+        <div class="step"><b>03</b><strong>Hubungkan dan pakai</strong><p>Setelah server aktif, pilih hasil yang tersedia dan hubungkan melalui port akun.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="harga">
+      <div class="section-heading"><div><div class="eyebrow">PAKET AKUN</div><h2>Pilih masa aktif</h2><p class="muted">Rancangan harga NUSA PROXY. Pembayaran QRIS otomatis belum diintegrasikan.</p></div></div>
+      <div class="price-grid">
+        <article class="hunt-price"><span>12 JAM</span><strong>Rp20.000</strong><small>Semua mode hunting</small><a class="btn secondary" href="checkout.html">Pilih paket</a></article>
+        <article class="hunt-price"><span>1 HARI</span><strong>Rp25.000</strong><small>Semua mode hunting</small><a class="btn secondary" href="checkout.html">Pilih paket</a></article>
+        <article class="hunt-price featured"><span>7 HARI · POPULER</span><strong>Rp135.000</strong><small>Semua mode hunting</small><a class="btn" href="checkout.html">Pilih paket</a></article>
+        <article class="hunt-price"><span>30 HARI</span><strong>Rp375.000</strong><small>Semua mode hunting</small><a class="btn secondary" href="checkout.html">Pilih paket</a></article>
+      </div>
+      <p class="small muted">Harga ditampilkan sebagai rancangan katalog. Checkout dan aktivasi pembayaran perlu disambungkan ke payment gateway.</p>
+    </section>
+
+    <section class="section app-promo">
+      <div><div class="eyebrow">NUSA PROXY DI HP KAMU</div><h2>Hunting IP langsung dari Android</h2><p class="muted">Kelola akun, pantau masa aktif, dan akses fitur NUSA PROXY dari satu tempat.</p><a class="btn secondary" href="dashboard.html">Buka ruang kendali</a></div>
+      <div class="app-spec"><span class="app-mark">N</span><b>NUSA PROXY</b><small>Aplikasi Android</small><span class="status warn">Belum tersedia</span><p class="small muted">Aplikasi APK belum dipublikasikan.</p></div>
+    </section>
+
+    <section class="section faq-section" id="tanya">
+      <div class="section-heading"><div><div class="eyebrow">PUSAT BANTUAN</div><h2>Yang sering ditanya</h2></div></div>
+      <details><summary>Mode mana yang harus saya pilih?</summary><p>Mulai dari Sambar Otomatis untuk kriteria umum. Petir Presisi dirancang untuk pencocokan yang lebih ketat jika infrastruktur mendukung.</p></details>
+      <details><summary>Kalau IP yang mirip tidak ketemu?</summary><p>Hasil bergantung pada ketersediaan rentang IP dan data lokasi jaringan. Sistem produksi perlu menampilkan status jika tidak ada kecocokan.</p></details>
+      <details><summary>Saya tidak punya IP target. Tetap bisa dipakai?</summary><p>Mode pencarian tanpa IP target dapat ditambahkan setelah API dan aturan pencariannya ditentukan.</p></details>
+      <details><summary>Jenis IP apa saja yang tersedia?</summary><p>Ketersediaan IPv4, IPv6, hosting, atau VPN bergantung pada sumber IP dan server yang benar-benar terhubung.</p></details>
+      <details><summary>IP target saya IPv6, tapi butuh IPv4. Bisa?</summary><p>Konversi bukan berarti satu alamat IPv6 dapat diubah menjadi alamat IPv4 yang identik. Fitur ini perlu aturan pemetaan dan sumber IPv4 tersendiri.</p></details>
+      <div class="faq-contact">Belum terjawab? <a href="help.html">Hubungi dukungan NUSA PROXY →</a></div>
+    </section>
+
+    <section class="hunt-cta"><div><div class="eyebrow">NUSA PROXY</div><h2>Siap mulai hunting?</h2><p class="muted">Masuk untuk mengelola akun dan masa aktif layanan.</p></div><a class="btn" href="help.html">Masuk / Daftar</a></section>
   </main>
+  <script>
+    (() => {
+      const cards = document.querySelectorAll('.mode-card');
+      const selected = document.getElementById('selectedMode');
+      cards.forEach(card => card.addEventListener('click', () => {
+        cards.forEach(item => item.classList.remove('selected'));
+        card.classList.add('selected');
+        selected.textContent = card.dataset.mode;
+      }));
+      document.getElementById('huntForm')?.addEventListener('submit', event => {
+        event.preventDefault();
+        const ip = document.getElementById('targetIp').value.trim();
+        const notice = document.getElementById('huntNotice');
+        const valid = /^(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)(?:\\.(?!$)|$)){4}$/.test(ip);
+        notice.hidden = false;
+        notice.textContent = valid
+          ? 'Format IP diterima. Mesin hunting belum terhubung, jadi hasil IP nyata belum dapat dicari.'
+          : 'Format IPv4 belum valid. Periksa kembali alamat IP target.';
+      });
+    })();
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
