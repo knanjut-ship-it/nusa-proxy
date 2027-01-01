@@ -18,7 +18,7 @@ const nav = page === 'home' ? `
       <a href="#harga">Harga</a>
       <a href="#top">App</a>
       <a href="#tanya">Tanya jawab</a>
-      <a href="help.html">Masuk</a>
+      <a href="help.html">Login</a>
     </nav>
   </div>
 </header>` : `
@@ -31,7 +31,7 @@ const nav = page === 'home' ? `
       <a href="services.html">Paket akun</a>
       <a href="checkout.html">Pembayaran</a>
       <a href="dashboard.html">Ruang kendali</a>
-      <a href="help.html">Masuk / Daftar</a>
+      <a href="help.html">Login</a>
     </nav>
   </div>
 </header>`;
@@ -193,84 +193,42 @@ async function startApp() {
     }
   }
 
-  // HALAMAN BANTUAN DAN PROFIL
+  // HALAMAN LOGIN
   if (page === 'help') {
-    // Form akun disediakan langsung di help.html agar tetap terlihat meski library gagal dimuat.
-
     const message = $('#authMessage');
-
-    async function updateAccount(user) {
-      const status = $('#accountStatus');
-
-      if (user) {
-        status.className = 'notice success';
-        status.textContent = 'Login sebagai ' + user.email;
-        $('#authForms').hidden = true;
-        $('#logoutBtn').hidden = false;
-      } else {
-        status.className = 'notice';
-        status.textContent = 'Belum login. Silakan daftar atau login.';
-        $('#authForms').hidden = false;
-        $('#logoutBtn').hidden = true;
-      }
-    }
-
-    const { data: sessionData, error: sessionError } =
-      await db.auth.getSession();
-
+    const status = $('#accountStatus');
+    const { data: sessionData, error: sessionError } = await db.auth.getSession();
     if (sessionError) throw sessionError;
 
-    await updateAccount(sessionData.session?.user || null);
+    if (sessionData.session?.user) {
+      status.textContent = 'Sudah login sebagai ' + sessionData.session.user.email;
+      status.className = 'notice success';
+      $('#loginForm').hidden = true;
+      $('#logoutBtn').hidden = false;
+    } else {
+      status.textContent = 'Silakan masuk menggunakan email dan password.';
+    }
 
     db.auth.onAuthStateChange((_event, session) => {
-      updateAccount(session?.user || null);
-    });
-
-    $('#registerForm').addEventListener('submit', async event => {
-      event.preventDefault();
-
-      const button = event.currentTarget.querySelector('button');
-      button.disabled = true;
-      message.textContent = 'Sedang membuat akun...';
-
-      try {
-        const { data, error } = await db.auth.signUp({
-          email: $('#regEmail').value.trim(),
-          password: $('#regPassword').value,
-          options: {
-            data: {
-              full_name: $('#regName').value.trim()
-            }
-          }
-        });
-
-        if (error) throw error;
-
-        message.textContent = data.session
-          ? 'Pendaftaran berhasil. Kamu sudah login.'
-          : 'Pendaftaran berhasil. Periksa email untuk konfirmasi.';
-      } catch (error) {
-        message.textContent = 'Pendaftaran gagal: ' + error.message;
-      } finally {
-        button.disabled = false;
+      if (session?.user) {
+        status.textContent = 'Login sebagai ' + session.user.email;
+        status.className = 'notice success';
+        $('#loginForm').hidden = true;
+        $('#logoutBtn').hidden = false;
       }
     });
 
-    $('#loginForm').addEventListener('submit', async event => {
+    $('#loginForm')?.addEventListener('submit', async event => {
       event.preventDefault();
-
-      const button = event.currentTarget.querySelector('button');
+      const button = event.currentTarget.querySelector('button[type="submit"]');
       button.disabled = true;
       message.textContent = 'Sedang login...';
-
       try {
         const { error } = await db.auth.signInWithPassword({
           email: $('#loginEmail').value.trim(),
           password: $('#loginPassword').value
         });
-
         if (error) throw error;
-
         location.href = 'dashboard.html';
       } catch (error) {
         message.textContent = 'Login gagal: ' + error.message;
@@ -279,13 +237,40 @@ async function startApp() {
       }
     });
 
-    $('#logoutBtn').addEventListener('click', async () => {
+    $('#logoutBtn')?.addEventListener('click', async () => {
       const { error } = await db.auth.signOut();
+      if (error) message.textContent = error.message;
+      else location.reload();
+    });
+  }
 
-      if (error) {
-        message.textContent = error.message;
-      } else {
-        location.reload();
+  // HALAMAN PENDAFTARAN
+  if (page === 'register') {
+    const message = $('#authMessage');
+    const status = $('#accountStatus');
+    status.textContent = 'Form pendaftaran siap. Gunakan email aktif.';
+    $('#registerForm')?.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      message.textContent = 'Sedang membuat akun...';
+      try {
+        const { data, error } = await db.auth.signUp({
+          email: $('#regEmail').value.trim(),
+          password: $('#regPassword').value,
+          options: { data: { full_name: $('#regName').value.trim() } }
+        });
+        if (error) throw error;
+        if (data.session) {
+          message.textContent = 'Pendaftaran berhasil. Mengarahkan ke dashboard...';
+          location.href = 'dashboard.html';
+        } else {
+          message.textContent = 'Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu login.';
+        }
+      } catch (error) {
+        message.textContent = 'Pendaftaran gagal: ' + error.message;
+      } finally {
+        button.disabled = false;
       }
     });
   }
