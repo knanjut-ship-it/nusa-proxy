@@ -13,11 +13,9 @@ const nav = page === 'home' ? `
     <a class="brand" href="index.html">NUSA <b>PROXY</b></a>
     <button class="menu" id="menuBtn" type="button">☰</button>
     <nav class="links" id="navLinks">
-      <a href="#mode">Mode</a>
-      <a href="#pencocokan IP">Cara pakai</a>
-      <a href="#harga">Harga</a>
-      <a href="#top">App</a>
-      <a href="#tanya">Tanya jawab</a>
+      <a href="index.html">Beranda</a>
+      <a href="services.html">Beli akun</a>
+      <a href="register.html">Daftar</a>
       <a href="help.html">Login</a>
     </nav>
   </div>
@@ -28,9 +26,8 @@ const nav = page === 'home' ? `
     <button class="menu" id="menuBtn" type="button">☰</button>
     <nav class="links" id="navLinks">
       <a href="index.html">Beranda</a>
-      <a href="services.html">Paket akun</a>
-      <a href="checkout.html">Pembayaran</a>
-      <a href="dashboard.html">Ruang kendali</a>
+      <a href="services.html">Beli akun</a>
+      <a href="register.html">Daftar</a>
       <a href="help.html">Login</a>
     </nav>
   </div>
@@ -189,7 +186,7 @@ async function startApp() {
                 ${info.badge ? `<span class="pill">${info.badge}</span>` : ''}
                 <h3>${info.title}</h3>
                 <div class="price">${info.price}</div>
-                <p class="muted">Semua mode pencocokan IP</p>
+                <p class="muted">Akses layanan NUSA PROXY</p>
                 <button type="button" class="choosePlan"
                   data-plan="${escapeHTML(plan.id)}">Pilih paket</button>
               </article>
