@@ -206,20 +206,19 @@ async function startApp() {
     if (sessionError) throw sessionError;
 
     if (sessionData.session?.user) {
-      status.textContent = 'Sudah login sebagai ' + sessionData.session.user.email;
+      status.textContent = 'Login berhasil. Mengalihkan ke NUSA PROXY...';
       status.className = 'notice success';
-      $('#loginForm').hidden = true;
-      $('#logoutBtn').hidden = false;
+      location.replace('index.html');
+      return;
     } else {
       status.textContent = 'Siap. Masukkan email dan password untuk login.';
     }
 
-    db.auth.onAuthStateChange((_event, session) => {
-      if (session?.user) {
-        status.textContent = 'Login sebagai ' + session.user.email;
+    db.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_IN' && session?.user) {
+        status.textContent = 'Login berhasil. Mengalihkan ke NUSA PROXY...';
         status.className = 'notice success';
-        $('#loginForm').hidden = true;
-        $('#logoutBtn').hidden = false;
+        location.replace('index.html');
       }
     });
 
@@ -234,7 +233,7 @@ async function startApp() {
           password: $('#loginPassword').value
         });
         if (error) throw error;
-        location.href = 'index.html';
+        location.replace('index.html');
       } catch (error) {
         message.textContent = 'Login gagal: ' + error.message;
       } finally {
