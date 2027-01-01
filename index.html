@@ -112,16 +112,33 @@
         card.classList.add('selected');
         selected.textContent = card.dataset.mode;
       }));
-      document.getElementById('huntForm')?.addEventListener('submit', event => {
+      document.getElementById('huntForm')?.addEventListener('submit', async event => {
         event.preventDefault();
         const ip = document.getElementById('targetIp').value.trim();
+        const mode = selected?.textContent?.trim() || 'NUSA Otomatis';
         const notice = document.getElementById('huntNotice');
         const parts = ip.split('.');
         const valid = parts.length === 4 && parts.every(part => /^\d{1,3}$/.test(part) && Number(part) <= 255);
         notice.hidden = false;
-        notice.textContent = valid
-          ? 'Format IP diterima. Mesin pencocokan IP belum terhubung, jadi hasil IP nyata belum dapat dicari.'
-          : 'Format IPv4 belum valid. Periksa kembali alamat IP target.';
+        notice.classList.remove('success');
+        if (!valid) {
+          notice.textContent = 'Format IPv4 belum valid. Periksa kembali alamat IP target.';
+          return;
+        }
+        notice.textContent = 'Mengirim permintaan ke server NUSA...';
+        try {
+          const response = await fetch('https://api.nusa-proxy.web.id/hunt', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ip, mode })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.detail || data.message || 'Server mengembalikan HTTP ' + response.status);
+          notice.classList.add('success');
+          notice.textContent = 'Server menerima IP ' + data.target_ip + ' dengan mode ' + data.mode + '. ' + (data.message || 'Permintaan diterima.');
+        } catch (error) {
+          notice.textContent = 'Gagal terhubung ke API NUSA: ' + error.message;
+        }
       });
     })();
   </script>
