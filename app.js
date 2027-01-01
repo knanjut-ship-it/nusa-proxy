@@ -145,30 +145,31 @@ async function startApp() {
         if (!plans.length) {
           box.textContent = 'Belum ada paket tersedia.';
         } else {
-          box.innerHTML = plans.map(plan => `
-            <article class="card price-card">
-              <span class="pill">
-                ${Number(plan.price) === 0 ? 'COBA GRATIS' : 'SEMUA PROTOKOL'}
-              </span>
-              <h3>${escapeHTML(plan.name)}</h3>
-              <div class="price">
-                ${money(plan.price)}
-                <small> / ${durationText(plan.duration_minutes)}</small>
-              </div>
-              <p class="muted">
-                Akses seluruh protokol NUSA PROXY dalam satu layanan.
-              </p>
-              <ul class="list">
-                <li>Delapan mode pencocokan IP</li>
-                <li>Pantau masa aktif akun</li>
-                <li>Dukungan pengelolaan akun</li>
-              </ul>
-              <button type="button" class="choosePlan"
-                data-plan="${escapeHTML(plan.id)}">
-                ${Number(plan.price) === 0 ? 'Mulai trial' : 'Pilih durasi'}
-              </button>
-            </article>
-          `).join('');
+          const packageInfo = {
+            20: { title: '20 MENIT ( MASA PERCOBAAN)', price: 'Rp. FREE', badge: 'MASA PERCOBAAN' },
+            1440: { title: '1 HARI', price: 'Rp25.000', badge: '' },
+            10080: { title: '7 HARI', price: 'Rp100.000', badge: 'POPULER' },
+            43200: { title: '30 HARI', price: 'Rp250.000', badge: '' }
+          };
+
+          box.innerHTML = plans.map(plan => {
+            const info = packageInfo[Number(plan.duration_minutes)] || {
+              title: escapeHTML(plan.name),
+              price: money(plan.price),
+              badge: ''
+            };
+
+            return `
+              <article class="card price-card">
+                ${info.badge ? `<span class="pill">${info.badge}</span>` : ''}
+                <h3>${info.title}</h3>
+                <div class="price">${info.price}</div>
+                <p class="muted">Semua mode pencocokan IP</p>
+                <button type="button" class="choosePlan"
+                  data-plan="${escapeHTML(plan.id)}">Pilih paket</button>
+              </article>
+            `;
+          }).join('');
 
           $$('.choosePlan').forEach(button => {
             button.addEventListener('click', () => {
