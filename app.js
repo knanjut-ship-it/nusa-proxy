@@ -88,63 +88,46 @@ function escapeHTML(value) {
 }
 
 async function loadSupabase() {
-  // Gunakan build ES module yang stabil; fallback ke UMD jika CDN module gagal.
-  try {
-    const module = await import('https://esm.sh/@supabase/supabase-js@2');
-    if (module?.createClient) return { createClient: module.createClient };
-  } catch (moduleError) {
-    console.warn('Supabase ESM CDN gagal, mencoba UMD:', moduleError);
+  // Hindari dynamic import yang bisa menggantung selamanya di sebagian browser Android.
+  // Pakai UMD CDN dengan batas waktu, lalu fallback ke CDN kedua.
+  if (window.supabase?.createClient) return window.supabase;
+
+  const sources = [
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+    'https://unpkg.com/@supabase/supabase-js@2'
+  ];
+
+  for (const source of sources) {
+    try {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        let settled = false;
+        const finish = (error) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeout);
+          if (error) {
+            script.remove();
+            reject(error);
+          } else {
+            resolve();
+          }
+        };
+        const timeout = setTimeout(() => finish(new Error('Waktu pemuatan Supabase habis')), 8000);
+        script.src = source;
+        script.async = true;
+        script.onload = () => finish();
+        script.onerror = () => finish(new Error('CDN tidak dapat diakses'));
+        document.head.appendChild(script);
+      });
+
+      if (window.supabase?.createClient) return window.supabase;
+    } catch (error) {
+      console.warn('Gagal memuat Supabase dari', source, error);
+    }
   }
 
-  return new Promise((resolve, reject) => {
-    if (window.supabase?.createClient) {
-      resolve(window.supabase);
-      return;
-    }
-
-    const sources = [
-      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
-      'https://unpkg.com/@supabase/supabase-js@2'
-    ];
-    let index = 0;
-
-    const loadNext = () => {
-      if (window.supabase?.createClient) {
-        resolve(window.supabase);
-        return;
-      }
-      if (index >= sources.length) {
-        reject(new Error('Library Supabase tidak berhasil dimuat. Coba jaringan lain atau matikan pemblokir konten.'));
-        return;
-      }
-
-      const script = document.createElement('script');
-      script.src = sources[index++];
-      script.async = true;
-      let settled = false;
-      const timeout = setTimeout(() => {
-        if (settled) return;
-        settled = true;
-        script.remove();
-        loadNext();
-      }, 10000);
-      script.onload = () => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timeout);
-        if (window.supabase?.createClient) resolve(window.supabase);
-        else loadNext();
-      };
-      script.onerror = () => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timeout);
-        loadNext();
-      };
-      document.head.appendChild(script);
-    };
-    loadNext();
-  });
+  throw new Error('Library Supabase tidak berhasil dimuat. Periksa koneksi internet atau coba jaringan lain.');
 }
 
 async function startApp() {
