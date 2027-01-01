@@ -140,30 +140,28 @@ async function startApp() {
 
     if (box) {
       try {
-        const plans = await getPlans();
+        const plans = (await getPlans()).filter(plan =>
+          [720, 1440, 10080, 43200].includes(Number(plan.duration_minutes))
+        );
 
         if (!plans.length) {
-          box.textContent = 'Belum ada paket tersedia.';
+          box.textContent = 'Paket belum tersedia. Perbarui data paket di Supabase.';
         } else {
           const packageInfo = {
-            20: { title: '20 MENIT ( MASA PERCOBAAN)', price: 'Rp. FREE', badge: 'MASA PERCOBAAN' },
-            1440: { title: '1 HARI', price: 'Rp25.000', badge: '' },
-            10080: { title: '7 HARI', price: 'Rp100.000', badge: 'POPULER' },
-            43200: { title: '30 HARI', price: 'Rp250.000', badge: '' }
+            720: { title: '12 JAM', badge: '' },
+            1440: { title: '1 HARI', badge: '' },
+            10080: { title: '7 HARI', badge: 'POPULER' },
+            43200: { title: '30 HARI', badge: '' }
           };
 
           box.innerHTML = plans.map(plan => {
-            const info = packageInfo[Number(plan.duration_minutes)] || {
-              title: escapeHTML(plan.name),
-              price: money(plan.price),
-              badge: ''
-            };
+            const info = packageInfo[Number(plan.duration_minutes)];
 
             return `
               <article class="card price-card">
                 ${info.badge ? `<span class="pill">${info.badge}</span>` : ''}
                 <h3>${info.title}</h3>
-                <div class="price">${info.price}</div>
+                <div class="price">${money(plan.price)}</div>
                 <p class="muted">Semua mode pencocokan IP</p>
                 <button type="button" class="choosePlan"
                   data-plan="${escapeHTML(plan.id)}">Pilih paket</button>
