@@ -3,145 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="NUSA PROXY — panel Pencocokan IP dan pengelolaan akun proxy.">
-  <title>NUSA PROXY | Pencocokan IP</title>
+  <meta name="description" content="NUSA PROXY — daftar akun dan pilih paket layanan proxy.">
+  <title>NUSA PROXY | Akun & Paket</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
   <main class="wrap stromz-home">
     <section class="hunt-hero" id="top">
       <div class="hunt-copy">
-        <div class="eyebrow">NUSA PROXY · PENCOCOKAN IP</div>
-        <h1>Temukan IP yang paling sesuai <span>target.</span></h1>
-        <p class="lead">Tempel IP target, pilih mode, lalu lihat kriteria IP yang ingin kamu cocokkan. Hasil pencocokan IP dan koneksi otomatis akan aktif setelah mesin server terpasang.</p>
+        <div class="eyebrow">NUSA PROXY · LAYANAN AKUN</div>
+        <h1>Satu akun untuk <span>layanan NUSA PROXY.</span></h1>
+        <p class="lead">Buat akun NUSA PROXY, pilih masa aktif, dan kelola langgananmu melalui ruang pelanggan.</p>
         <div class="actions">
-          <a class="btn" href="help.html">Masuk / Daftar</a>
-          <a class="btn secondary" href="#pencocokan IP">Coba pencocokan</a>
+          <a class="btn" href="services.html">Beli akun</a>
+          <a class="btn secondary" href="register.html">Daftar sekarang</a>
+          <a class="btn secondary" href="help.html">Login</a>
         </div>
-        <div class="hunt-tags"><span>8 mode pencocokan IP</span><span>Senegara</span><span>Satu ASN</span><span>Blok IP mirip</span></div>
+        <div class="hunt-tags"><span>Pendaftaran akun</span><span>Pilihan paket</span><span>Kelola langganan</span></div>
       </div>
       <div class="hunt-preview">
-        <div class="preview-top"><span class="live-dot"></span> NUSA HUNT ENGINE <span class="preview-state">PREVIEW</span></div>
-        <div class="preview-ip-label">CONTOH IP TARGET</div>
-        <div class="preview-ip">192.0.2.140</div>
-        <div class="preview-match"><span>Negara</span><b>Indonesia</b><i>Prioritas</i></div>
-        <div class="preview-match"><span>Kota</span><b>Jakarta</b><i>Prioritas</i></div>
-        <div class="preview-match"><span>Jaringan</span><b>AS64500</b><i>Prioritas</i></div>
-        <div class="preview-match"><span>Alamat contoh</span><b>198.18.24.7</b><i>Demo</i></div>
-        <p class="small muted">Data ilustrasi — bukan hasil pencarian IP nyata.</p>
-      </div>
-    </section>
-
-    <section class="section" id="mode">
-      <div class="section-heading"><div><div class="eyebrow">PILIH METODE NUSA MATCH</div><h2>8 MODE HUNTING</h2><p class="muted">Pilih satu, lihat IP mana yang cocok untuk target.</p></div></div>
-      <div class="mode-grid">
-        <button class="mode-card selected" type="button" data-mode="NUSA Otomatis"><span class="mode-icon">✦</span><b>NUSA Otomatis</b><small>Paling mirip</small></button>
-        <button class="mode-card" type="button" data-mode="NUSA Presisi"><span class="mode-icon">ϟ</span><b>NUSA Presisi</b><small>Paling ketat</small></button>
-        <button class="mode-card" type="button" data-mode="Incar Kota"><span class="mode-icon">⌖</span><b>Incar Kota</b><small>Satu kota</small></button>
-        <button class="mode-card" type="button" data-mode="Incar Jaringan"><span class="mode-icon">⌘</span><b>Incar Jaringan</b><small>Satu ASN</small></button>
-        <button class="mode-card" type="button" data-mode="Badai negara"><span class="mode-icon">◎</span><b>Badai negara</b><small>Satu negara</small></button>
-        <button class="mode-card" type="button" data-mode="Mode manual"><span class="mode-icon">⚙</span><b>Mode manual</b><small>Atur sendiri</small></button>
-        <button class="mode-card" type="button" data-mode="Ubah IPv6"><span class="mode-icon">⇄</span><b>Ubah IPv6</b><small>IPv6 to IPv4</small></button>
-        <button class="mode-card" type="button" data-mode="Hosting/VPN"><span class="mode-icon">▣</span><b>Hosting/VPN</b><small>IP server</small><em class="new-tag">BARU</em></button>
-      </div>    </section>
-
-    <section class="section hunt-section" id="pencocokan IP">
-      <div class="section-heading"><div><div class="eyebrow">MULAI PENCARIAN</div><h2>IP target</h2><p class="muted">Sistem membaca negara, kota, ASN, dan jaringan target, lalu mencarikan IP dengan blok paling mirip.</p></div><span class="status warn">Mesin pencocokan IP belum aktif</span></div>
-      <div class="hunt-form-card">
-        <form id="huntForm" class="hunt-form">
-          <label for="targetIp">IP yang Dicari</label>
-          <div class="nusa-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="hunt-input-row"><input id="targetIp" name="targetIp" placeholder="Masukkan alamat IP target..." autocomplete="off" required><button type="submit">Mulai Hunting <span>→</span></button></div>
-          <div class="hunt-preferences">
-            <div class="field"><label for="targetCountry">Negara yang diutamakan</label><input id="targetCountry" name="targetCountry" placeholder="Contoh: Indonesia"></div>
-            <div class="field"><label for="targetCity">Kota yang diutamakan</label><input id="targetCity" name="targetCity" placeholder="Contoh: Jakarta"></div>
-            <div class="field"><label for="targetAsn">ASN yang diutamakan</label><input id="targetAsn" name="targetAsn" placeholder="Contoh: AS7713"></div>
-            <div class="field"><label for="targetAddress">Alamat IP yang diutamakan</label><input id="targetAddress" name="targetAddress" placeholder="Contoh: 103.XX.XX.XX"></div>
-          </div>
-          <div class="hunt-selected">Mode dipilih: <b id="selectedMode">NUSA Otomatis</b></div>
-          <div id="huntNotice" class="notice" hidden></div>
-        </form>
-        <div class="hunt-result">
-          <div class="result-head"><span>HASIL PENCARIAN</span><span class="status off">Menunggu server</span></div>
-          <div class="result-empty"><span>⌁</span><b>Belum ada hasil</b><small>Masukkan IP target. Hasil IP nyata akan tampil setelah API pencocokan IP dan port akun terhubung.</small></div>
-        </div>
-      </div>
-    </section>  <section class="section">
-      <div class="section-heading"><div><div class="eyebrow">CARA KERJA</div><h2>Tiga langkah, IP terpasang</h2></div></div>
-      <div class="steps hunt-steps">
-        <div class="step"><b>01</b><strong>Tempel IP target</strong><p>Masukkan IP yang ingin kamu jadikan acuan, misalnya IP lama milikmu.</p></div>
-        <div class="step"><b>02</b><strong>Pilih mode</strong><p>Tentukan kriteria: kota, jaringan, negara, atau mode otomatis.</p></div>
-        <div class="step"><b>03</b><strong>Hubungkan dan pakai</strong><p>Setelah server aktif, pilih hasil yang tersedia dan hubungkan melalui port akun.</p></div>
+        <div class="preview-top"><span class="live-dot"></span> NUSA PROXY <span class="preview-state">ACCOUNT</span></div>
+        <div class="preview-ip-label">MULAI DARI SINI</div>
+        <div class="preview-ip">NUSA PROXY</div>
+        <div class="preview-match"><span>Langkah 1</span><b>Buat akun</b><i>Daftar</i></div>
+        <div class="preview-match"><span>Langkah 2</span><b>Pilih masa aktif</b><i>Paket</i></div>
+        <div class="preview-match"><span>Langkah 3</span><b>Kelola akun</b><i>Login</i></div>
+        <p class="small muted">Pilih paket dan buat akun untuk memulai.</p>
       </div>
     </section>
 
     <section class="section" id="harga">
-      <div class="section-heading"><div><div class="eyebrow">PAKET AKUN</div><h2>Pilih masa aktif</h2><p class="muted">Rancangan harga NUSA PROXY. Pembayaran QRIS otomatis belum diintegrasikan.</p></div></div>
-      <div class="price-grid">
-        <article class="hunt-price"><span>20 MENIT · MASA PERCOBAAN</span><strong>Rp. FREE</strong><small>Semua mode pencocokan IP</small><a class="btn secondary" href="services.html">Pilih paket</a></article>
-        <article class="hunt-price"><span>1 HARI</span><strong>Rp25.000</strong><small>Semua mode pencocokan IP</small><a class="btn secondary" href="services.html">Pilih paket</a></article>
-        <article class="hunt-price featured"><span>7 HARI · POPULER</span><strong>Rp100.000</strong><small>Semua mode pencocokan IP</small><a class="btn" href="services.html">Pilih paket</a></article>
-        <article class="hunt-price"><span>30 HARI</span><strong>Rp250.000</strong><small>Semua mode pencocokan IP</small><a class="btn secondary" href="services.html">Pilih paket</a></article>
+      <div class="section-heading">
+        <div><div class="eyebrow">PAKET AKUN NUSA PROXY</div><h2>Pilih masa aktif</h2><p class="muted">Lihat paket yang tersedia dan lanjutkan ke proses pemesanan.</p></div>
       </div>
-      <p class="small muted">Harga ditampilkan sebagai rancangan katalog. Checkout dan aktivasi pembayaran perlu disambungkan ke payment gateway.</p>
+      <div class="price-grid">
+        <article class="hunt-price"><span>20 MENIT · MASA PERCOBAAN</span><strong>GRATIS</strong><small>Akun percobaan</small><a class="btn secondary" href="register.html">Daftar</a></article>
+        <article class="hunt-price"><span>1 HARI</span><strong>Rp25.000</strong><small>Paket akun 1 hari</small><a class="btn secondary" href="services.html">Beli akun</a></article>
+        <article class="hunt-price featured"><span>7 HARI · POPULER</span><strong>Rp100.000</strong><small>Paket akun 7 hari</small><a class="btn" href="services.html">Beli akun</a></article>
+        <article class="hunt-price"><span>30 HARI</span><strong>Rp250.000</strong><small>Paket akun 30 hari</small><a class="btn secondary" href="services.html">Beli akun</a></article>
+      </div>
+      <p class="small muted">Catatan: pembayaran otomatis belum aktif. Checkout saat ini hanya menampilkan alur pemesanan dan belum menagihkan pembayaran.</p>
     </section>
 
     <section class="section app-promo">
-      <div><div class="eyebrow">NUSA PROXY DI HP KAMU</div><h2>Pencocokan IP IP langsung dari Android</h2><p class="muted">Kelola akun, pantau masa aktif, dan akses fitur NUSA PROXY dari satu tempat.</p><a class="btn secondary" href="dashboard.html">Buka ruang kendali</a></div>
-      <div class="app-spec"><span class="app-mark">N</span><b>NUSA PROXY</b><small>Aplikasi Android</small><span class="status warn">Belum tersedia</span><p class="small muted">Aplikasi APK belum dipublikasikan.</p></div>
+      <div><div class="eyebrow">SUDAH PUNYA AKUN?</div><h2>Masuk ke ruang pelanggan</h2><p class="muted">Periksa status akun dan masa aktif layananmu.</p><a class="btn secondary" href="help.html">Login akun</a></div>
+      <div class="app-spec"><span class="app-mark">N</span><b>NUSA PROXY</b><small>Portal akun pelanggan</small><span class="status">Pendaftaran tersedia</span></div>
     </section>
-
-    <section class="section faq-section" id="tanya">
-      <div class="section-heading"><div><div class="eyebrow">PUSAT BANTUAN</div><h2>Yang sering ditanya</h2></div></div>
-      <details><summary>Mode mana yang harus saya pilih?</summary><p>Mulai dari NUSA Otomatis untuk kriteria umum. NUSA Presisi dirancang untuk pencocokan yang lebih ketat jika infrastruktur mendukung.</p></details>
-      <details><summary>Kalau IP yang mirip tidak ketemu?</summary><p>Hasil bergantung pada ketersediaan rentang IP dan data lokasi jaringan. Sistem produksi perlu menampilkan status jika tidak ada kecocokan.</p></details>
-      <details><summary>Saya tidak punya IP target. Tetap bisa dipakai?</summary><p>Mode pencarian tanpa IP target dapat ditambahkan setelah API dan aturan pencariannya ditentukan.</p></details>
-      <details><summary>Jenis IP apa saja yang tersedia?</summary><p>Ketersediaan IPv4, IPv6, hosting, atau VPN bergantung pada sumber IP dan server yang benar-benar terhubung.</p></details>
-      <details><summary>IP target saya IPv6, tapi butuh IPv4. Bisa?</summary><p>Konversi bukan berarti satu alamat IPv6 dapat diubah menjadi alamat IPv4 yang identik. Fitur ini perlu aturan pemetaan dan sumber IPv4 tersendiri.</p></details>
-      <div class="faq-contact">Belum terjawab? <a href="help.html">Hubungi dukungan NUSA PROXY →</a></div>
-    </section>
-
-    <section class="hunt-cta"><div><div class="eyebrow">NUSA PROXY</div><h2>Siap menemukan IP yang sesuai?</h2><p class="muted">Masuk untuk mengelola akun dan masa aktif layanan.</p></div><a class="btn" href="help.html">Masuk / Daftar</a></section>
   </main>
-  <script>
-    (() => {
-      const cards = document.querySelectorAll('.mode-card');
-      const selected = document.getElementById('selectedMode');
-      cards.forEach(card => card.addEventListener('click', () => {
-        cards.forEach(item => item.classList.remove('selected'));
-        card.classList.add('selected');
-        selected.textContent = card.dataset.mode;
-      }));
-      document.getElementById('huntForm')?.addEventListener('submit', async event => {
-        event.preventDefault();
-        const ip = document.getElementById('targetIp').value.trim();
-        const mode = selected?.textContent?.trim() || 'NUSA Otomatis';
-        const notice = document.getElementById('huntNotice');
-        const parts = ip.split('.');
-        const valid = parts.length === 4 && parts.every(part => /^\d{1,3}$/.test(part) && Number(part) <= 255);
-        notice.hidden = false;
-        notice.classList.remove('success');
-        if (!valid) {
-          notice.textContent = 'Format IPv4 belum valid. Periksa kembali alamat IP target.';
-          return;
-        }
-        notice.textContent = 'Mengirim permintaan ke server NUSA...';
-        try {
-          const response = await fetch('https://api.nusa-proxy.web.id/hunt', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ip, mode })
-          });
-          const data = await response.json().catch(() => ({}));
-          if (!response.ok) throw new Error(data.detail || data.message || 'Server mengembalikan HTTP ' + response.status);
-          notice.classList.add('success');
-          notice.textContent = 'Server menerima IP ' + data.target_ip + ' dengan mode ' + data.mode + '. ' + (data.message || 'Permintaan diterima.');
-        } catch (error) {
-          notice.textContent = 'Gagal terhubung ke API NUSA: ' + error.message;
-        }
-      });
-    })();
-  </script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20270102-storefront1"></script>
 </body>
 </html>
