@@ -195,60 +195,7 @@ async function startApp() {
 
   // HALAMAN BANTUAN DAN PROFIL
   if (page === 'help') {
-    const section = document.createElement('section');
-    section.className = 'section';
-
-    section.innerHTML = `
-      <div class="card">
-        <h2>Akun NUSA PROXY</h2>
-        <p class="muted">Daftar akun baru atau masuk menggunakan akun kamu.</p>
-
-        <div id="accountStatus" class="notice">
-          Memeriksa akun...
-        </div>
-
-        <div id="authForms">
-          <form id="registerForm" class="form">
-            <h3>Daftar akun baru</h3>
-            <div class="field">
-              <label>Nama lengkap</label>
-              <input id="regName" required maxlength="100">
-            </div>
-            <div class="field">
-              <label>Email</label>
-              <input id="regEmail" type="email" required>
-            </div>
-            <div class="field">
-              <label>Password minimal 8 karakter</label>
-              <input id="regPassword" type="password"
-                minlength="8" required>
-            </div>
-            <button type="submit">Daftar sekarang</button>
-          </form>
-
-          <hr style="border-color:var(--line);margin:24px 0">
-
-          <form id="loginForm" class="form">
-            <h3>Login pelanggan</h3>
-            <div class="field">
-              <label>Email</label>
-              <input id="loginEmail" type="email" required>
-            </div>
-            <div class="field">
-              <label>Password</label>
-              <input id="loginPassword" type="password" required>
-            </div>
-            <button type="submit">Login</button>
-          </form>
-
-          <p id="authMessage" class="small muted"></p>
-        </div>
-
-        <button id="logoutBtn" class="secondary" hidden>Logout</button>
-      </div>
-    `;
-
-    $('main')?.appendChild(section);
+    // Form akun disediakan langsung di help.html agar tetap terlihat meski library gagal dimuat.
 
     const message = $('#authMessage');
 
