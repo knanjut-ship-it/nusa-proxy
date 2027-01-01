@@ -130,15 +130,16 @@ async function loadSupabase() {
   throw new Error('Library Supabase tidak berhasil dimuat. Periksa koneksi internet atau coba jaringan lain.');
 }
 
-async function startApp() {
+const nusaClientPromise = (async () => {
   const library = await loadSupabase();
+  const client = library.createClient(SUPABASE_URL, SUPABASE_KEY);
+  window.nusaSupabase = client;
+  return client;
+})();
+window.nusaClientPromise = nusaClientPromise;
 
-  const db = library.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  window.nusaSupabase = db;
+async function startApp() {
+  const db = await nusaClientPromise;
 
   async function getPlans() {
     const { data, error } = await db
@@ -222,24 +223,8 @@ async function startApp() {
       }
     });
 
-    $('#loginForm')?.addEventListener('submit', async event => {
-      event.preventDefault();
-      const button = event.currentTarget.querySelector('button[type="submit"]');
-      button.disabled = true;
-      message.textContent = 'Memeriksa koneksi akun...';
-      try {
-        const { error } = await db.auth.signInWithPassword({
-          email: $('#loginEmail').value.trim(),
-          password: $('#loginPassword').value
-        });
-        if (error) throw error;
-        location.replace('index.html');
-      } catch (error) {
-        message.textContent = 'Login gagal: ' + error.message;
-      } finally {
-        button.disabled = false;
-      }
-    });
+    // Handler login dipasang lebih awal di bawah agar tombol tetap merespons
+    // meskipun pemeriksaan sesi awal membutuhkan waktu.
 
     $('#logoutBtn')?.addEventListener('click', async () => {
       const { error } = await db.auth.signOut();
@@ -588,6 +573,35 @@ async function startApp() {
   }
 
   console.log('NUSA PROXY: Supabase berhasil terhubung.');
+}
+
+// Pasang handler login secara sinkron sebelum pemeriksaan sesi berjalan.
+if (document.body.dataset.page === 'help') {
+  const loginForm = document.querySelector('#loginForm');
+  loginForm?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = loginForm.querySelector('button[type="submit"]');
+    const message = document.querySelector('#authMessage');
+    const status = document.querySelector('#accountStatus');
+    button.disabled = true;
+    if (message) message.textContent = 'Memeriksa koneksi akun...';
+    if (status) status.textContent = 'Menghubungkan ke layanan akun NUSA PROXY...';
+    try {
+      const db = await window.nusaClientPromise;
+      const { error } = await db.auth.signInWithPassword({
+        email: document.querySelector('#loginEmail').value.trim(),
+        password: document.querySelector('#loginPassword').value
+      });
+      if (error) throw error;
+      if (status) status.textContent = 'Login berhasil. Mengalihkan ke halaman utama...';
+      location.replace('index.html');
+    } catch (error) {
+      if (message) message.textContent = 'Login gagal: ' + (error?.message || 'Terjadi kesalahan.');
+      if (status) status.textContent = 'Login belum berhasil. Periksa pesan di bawah.';
+    } finally {
+      button.disabled = false;
+    }
+  });
 }
 
 startApp().catch(error => {
