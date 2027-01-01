@@ -14,7 +14,7 @@ const nav = page === 'home' ? `
     <button class="menu" id="menuBtn" type="button">☰</button>
     <nav class="links" id="navLinks">
       <a href="#mode">Mode</a>
-      <a href="#hunting">Cara pakai</a>
+      <a href="#pencocokan IP">Cara pakai</a>
       <a href="#harga">Harga</a>
       <a href="#top">App</a>
       <a href="#tanya">Tanya jawab</a>
@@ -159,7 +159,7 @@ async function startApp() {
                 Akses seluruh protokol NUSA PROXY dalam satu layanan.
               </p>
               <ul class="list">
-                <li>Delapan mode hunting</li>
+                <li>Delapan mode pencocokan IP</li>
                 <li>Pantau masa aktif akun</li>
                 <li>Dukungan pengelolaan akun</li>
               </ul>
