@@ -211,7 +211,7 @@ async function startApp() {
       $('#loginForm').hidden = true;
       $('#logoutBtn').hidden = false;
     } else {
-      status.textContent = 'Silakan masuk menggunakan email dan password.';
+      status.textContent = 'Siap. Masukkan email dan password untuk login.';
     }
 
     db.auth.onAuthStateChange((_event, session) => {
@@ -227,7 +227,7 @@ async function startApp() {
       event.preventDefault();
       const button = event.currentTarget.querySelector('button[type="submit"]');
       button.disabled = true;
-      message.textContent = 'Sedang login...';
+      message.textContent = 'Memeriksa koneksi akun...';
       try {
         const { error } = await db.auth.signInWithPassword({
           email: $('#loginEmail').value.trim(),
