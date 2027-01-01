@@ -1,46 +1,14 @@
 <!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>NUSA PROXY | Masuk & Daftar</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body data-page="help">
-  <main class="wrap">
-    <section class="pagehead">
-      <div class="eyebrow">AKUN NUSA PROXY</div>
-      <h1>Masuk atau buat akun</h1>
-      <p class="lead">Daftar untuk mengelola paket dan masa aktif NUSA PROXY.</p>
-    </section>
-    <section class="section grid two">
-      <article class="card">
-        <h2>Daftar akun baru</h2>
-        <p class="muted">Buat akun menggunakan email aktif.</p>
-        <div id="accountStatus" class="notice">Memeriksa koneksi akun...</div>
-        <div id="authForms">
-          <form id="registerForm" class="form">
-            <div class="field"><label for="regName">Nama lengkap</label><input id="regName" name="name" autocomplete="name" required maxlength="100"></div>
-            <div class="field"><label for="regEmail">Email</label><input id="regEmail" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="regPassword">Password minimal 8 karakter</label><input id="regPassword" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
-            <button type="submit">Daftar sekarang</button>
-          </form>
-        </div>
-      </article>
-      <article class="card">
-        <h2>Login pelanggan</h2>
-        <p class="muted">Sudah punya akun? Masuk di sini.</p>
-        <form id="loginForm" class="form">
-          <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
-          <button type="submit">Login</button>
-        </form>
-        <button id="logoutBtn" class="secondary" type="button" hidden>Logout</button>
-      </article>
-    </section>
-    <p id="authMessage" class="small muted" aria-live="polite">Jika formulir tidak merespons, periksa koneksi internet lalu muat ulang halaman.</p>
-    <section class="section"><a class="btn secondary" href="dashboard.html">Kembali ke dashboard</a></section>
-  </main>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NUSA PROXY | Login</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="help"><main class="wrap">
+<section class="pagehead"><div class="eyebrow">AKUN NUSA PROXY</div><h1>Login pelanggan</h1><p class="lead">Masuk untuk mengelola paket dan masa aktif NUSA PROXY.</p></section>
+<section class="section"><article class="card" style="max-width:520px;margin:auto">
+<div id="accountStatus" class="notice">Memeriksa koneksi akun...</div>
+<form id="loginForm" class="form">
+<div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="email" required></div>
+<div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+<button type="submit">Login</button></form>
+<button id="logoutBtn" class="secondary" type="button" hidden>Logout</button>
+<p class="small muted">Belum punya akun? <a href="register.html"><b>Daftar sekarang</b></a></p>
+<p id="authMessage" class="small muted" aria-live="polite"></p>
+</article></section></main><script src="app.js"></script></body></html>
