@@ -87,7 +87,15 @@ function escapeHTML(value) {
   })[c]);
 }
 
-function loadSupabase() {
+async function loadSupabase() {
+  // Gunakan build ES module yang stabil; fallback ke UMD jika CDN module gagal.
+  try {
+    const module = await import('https://esm.sh/@supabase/supabase-js@2');
+    if (module?.createClient) return { createClient: module.createClient };
+  } catch (moduleError) {
+    console.warn('Supabase ESM CDN gagal, mencoba UMD:', moduleError);
+  }
+
   return new Promise((resolve, reject) => {
     if (window.supabase?.createClient) {
       resolve(window.supabase);
@@ -95,8 +103,8 @@ function loadSupabase() {
     }
 
     const sources = [
-      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',
-      'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js'
+      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+      'https://unpkg.com/@supabase/supabase-js@2'
     ];
     let index = 0;
 
@@ -106,7 +114,7 @@ function loadSupabase() {
         return;
       }
       if (index >= sources.length) {
-        reject(new Error('Library Supabase gagal dimuat dari kedua CDN. Periksa koneksi internet atau pemblokir konten.'));
+        reject(new Error('Library Supabase tidak berhasil dimuat. Coba jaringan lain atau matikan pemblokir konten.'));
         return;
       }
 
@@ -119,7 +127,7 @@ function loadSupabase() {
         settled = true;
         script.remove();
         loadNext();
-      }, 12000);
+      }, 10000);
       script.onload = () => {
         if (settled) return;
         settled = true;
@@ -135,7 +143,6 @@ function loadSupabase() {
       };
       document.head.appendChild(script);
     };
-
     loadNext();
   });
 }
