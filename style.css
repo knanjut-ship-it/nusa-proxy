@@ -191,3 +191,19 @@ main.wrap{width:min(1180px,92%);max-width:1180px;padding:0 0 48px}
  .app-spec{max-width:100%}.hunt-cta{align-items:flex-start;flex-direction:column;padding:21px}
 }
 @media(max-width:390px){.hunt-steps,.price-grid{grid-template-columns:1fr}.preview-match{grid-template-columns:.8fr 1fr auto}}
+
+
+/* NUSA HUNTING refreshed target form */
+.mode-card{position:relative;min-height:116px;align-items:flex-start;justify-content:center;text-align:left;flex-direction:column;gap:4px;padding:16px 18px;background:linear-gradient(145deg,#10253a,#0b1a2a);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.mode-card .mode-icon{font-size:22px;color:var(--cyan2);line-height:1.2;margin-bottom:5px}
+.mode-card b{font-size:14px}.mode-card small{font-size:12px;color:var(--muted)}
+.mode-card.selected{border-color:var(--cyan);background:linear-gradient(145deg,#12384c,#102439);box-shadow:0 0 0 1px #35c8e644}
+.new-tag{position:absolute;right:12px;top:12px;font-style:normal;font-size:9px;font-weight:900;letter-spacing:.8px;color:#8be8ff;background:#123d59;border:1px solid #287da7;padding:3px 7px;border-radius:20px}
+.hunt-form>label{display:block;font-size:14px;font-weight:800;margin-bottom:9px}
+.nusa-wave{height:42px;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;margin:2px 0 12px;border-radius:10px;background:linear-gradient(90deg,#0b1b2b,#12374c,#0b1b2b);border:1px solid #1e465e}
+.nusa-wave span{display:block;width:3px;height:var(--h,16px);border-radius:4px;background:linear-gradient(180deg,#8be8f5,#20a9d1);box-shadow:0 0 9px #35c8e677;animation:nusaWave 1.25s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.nusa-wave span:nth-child(3n){--h:30px;--d:-.4s}.nusa-wave span:nth-child(3n + 1){--h:18px;--d:-.8s}.nusa-wave span:nth-child(3n + 2){--h:25px;--d:-.2s}
+@keyframes nusaWave{from{transform:scaleY(.35);opacity:.55}to{transform:scaleY(1);opacity:1}}
+.hunt-preferences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:17px}
+.hunt-preferences .field input{width:100%;background:#071625;border:1px solid #29445b;border-radius:11px;padding:12px;color:var(--text);font:inherit}
+@media(max-width:560px){.hunt-preferences{grid-template-columns:1fr}.mode-card{min-height:105px}}
